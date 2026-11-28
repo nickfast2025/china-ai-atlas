@@ -216,6 +216,41 @@
       }
     }
   }
+  const web = document.createElement('div');
+  web.className = 'city-star-web';
+  canvas.parentElement.append(web);
+  let webKey = '';
+  function drawWeb() {
+    const groups = window.atlasUI.webGroups;
+    const marker = markers.find(m => m.selected);
+    web.hidden = !marker || !groups.length || marker.x < 0 || marker.y < 0 || marker.x > width || marker.y > height;
+    if (web.hidden) return;
+    const radius = Math.min(88, (width-48)/2, (height-48)/2);
+    const cx = clamp(marker.x, radius+20, width-radius-20), cy = clamp(marker.y,radius+20,height-radius-20);
+    web.style.left = cx+'px'; web.style.top = cy+'px';
+    const key = JSON.stringify([groups,window.atlasUI.webType,radius]);
+    if (key !== webKey) {
+      webKey = key;
+      web.replaceChildren();
+      for (const [i,group] of groups.entries()) {
+        const angle = 2*Math.PI*i/groups.length-Math.PI/2;
+        const button = document.createElement('button');
+        button.type='button'; button.style.left=radius*Math.cos(angle)+'px'; button.style.top=radius*Math.sin(angle)+'px';
+        button.style.setProperty('--star',group.color);
+        button.title=group.label+' · '+group.count;
+        button.setAttribute('aria-label',button.title); button.setAttribute('aria-pressed',String(group.type===window.atlasUI.webType));
+        button.textContent='✦'; const count=document.createElement('small');count.textContent=group.count;button.append(count);
+        button.onclick=()=>window.atlasUI.chooseStar(group.type);
+        web.append(button);
+      }
+    }
+    context.save(); context.lineWidth=1;context.strokeStyle='rgba(145,213,224,.58)';
+    const points=[...web.children].map(b=>[cx+parseFloat(b.style.left),cy+parseFloat(b.style.top)]);
+    for(const [x,y] of points){context.beginPath();context.moveTo(marker.x,marker.y);context.lineTo(x,y);context.stroke();}
+    if(points.length>2){context.beginPath();points.forEach(([x,y],i)=>i?context.lineTo(x,y):context.moveTo(x,y));context.closePath();context.stroke();}
+    context.restore();
+  }
+
   function render() {
     renderFrame=0;
     const bounds=canvas.getBoundingClientRect();
@@ -228,7 +263,7 @@
     fit=Math.min((width-18)/widthKm,(height-22)/heightKm);
     terrain(); buildMarkers();
     const occupied=chooseLabels(protectedBoxes());
-    regionNames(occupied);drawMarkers();
+    regionNames(occupied);drawMarkers();drawWeb();
     const km=[5,10,20,50,100,200,500,1000,2000].filter(v=>v*fit*camera.zoom<85).pop()||5;
     scaleBar.textContent=window.atlasLocale.t('約 ','≈ ')+km+' km';
     scaleBar.style.setProperty('--scale-width',(km*fit*camera.zoom)+'px');

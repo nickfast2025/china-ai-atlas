@@ -61,7 +61,31 @@
     for(const row of activeRows()) totals[row.city]=(totals[row.city]||0)+1;
     return totals;
   };
-  window.atlasUI = {get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
+  let webCity = '', webType = '', webGroups = [];
+  function updateWeb(rows) {
+    webGroups = [];
+    if (webCity !== state.city) return;
+    const totals = new Map();
+    for (const row of rows) if (row.city === webCity) totals.set(row.type, (totals.get(row.type) || 0) + 1);
+    if (!totals.has(webType)) webType = '';
+    for (const [type, [label, color]] of Object.entries(layers)) {
+      if (totals.has(type)) webGroups.push({type, label:t(label), color, count:totals.get(type)});
+    }
+  }
+  function chooseStar(type) {
+    if (!webGroups.some(group => group.type === type)) return;
+    webType = type;
+    state.record = null;
+    refreshMap();
+    mobilePanel();
+  }
+  function webPanel() {
+    const rows = activeRows().filter(row => row.city === webCity && (!webType || row.type === webType));
+    const title = webType ? layerName(webType) : t('全部圖層','All layers');
+    return '<div class="section-eyebrow">'+esc(title)+'</div><h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 項條目',' entries')+'</p>'+rows.map(rowButton).join('');
+  }
+
+  window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
   const norm = s => [...String(s).normalize('NFKC').toLowerCase()].map(c=>simplify[c]||c).join('').replace(/[\s·・.\-·]/g,'');
   const searchText = new Map(records.map(r => [r.id,norm([r.name,r.city,cities[r.city].pinyin,r.province,r.subtype,layers[r.type][0],r.summary,r.provider,r.originalName,r.filing,r.date,r.nameEn,r.summaryEn,L.cityEn(r.city),L.provinceNames[r.province],window.ATLAS.subtypesEn?.[r.subtype],r.changedAt].filter(Boolean).join(' '))]));
   const aliases = {'芯片':'晶片','数据中心':'數據中心','互联网':'互聯網','人工智慧':'人工智能','开源模型':'開放權重','阿里云':'阿里巴巴','英伟达':'英偉達','算力中心':'算力基建','大學':'大学'};
@@ -143,9 +167,10 @@
   }
   function refreshMap(){
     const visible=activeRows();
+    updateWeb(visible);
     $('map-title').textContent=state.types.size===1?t(layerName(selectedLayer())+'地圖',layerName(selectedLayer())):state.types.size?t('多圖層地圖','Selected layers'):t('AI 生態地圖','AI ecosystem map');
     $('map-summary').innerHTML=(L.en?'':'顯示 ')+'<b>'+visible.length+'</b>'+t(' 項條目',' entries')+' · <b>'+Object.keys(counts()).length+'</b>'+t(' 個城市與地區',' cities and regions')+(coverageLine()?'<br><small>'+esc(coverageLine())+'</small>':'');
-    $('panel').innerHTML='<div class="panel-body">'+(!visible.length?emptyPanel():state.record==null?cityPanel():recordPanel(byId.get(state.record)))+'</div>';
+    $('panel').innerHTML='<div class="panel-body">'+(!visible.length?emptyPanel():state.record==null?(webGroups.length?webPanel():cityPanel()):recordPanel(byId.get(state.record)))+'</div>';
     $('panel').scrollTop=0;
     window.atlasMap?.draw();
   }
@@ -169,10 +194,9 @@
   function selectCity(name,locate){
     if(!cities[name])return;
     if(!counts()[name])return;
-    state.city=name;state.record=null;
+    webCity=name;webType='';state.city=name;state.record=null;
     renderLayers();setView('map');
     if(locate)window.atlasMap?.reveal(name);
-    mobilePanel();
   }
   function selectRecord(id,locate){
     const r=byId.get(id);
