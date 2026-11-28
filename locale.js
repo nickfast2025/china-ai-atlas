@@ -17,6 +17,8 @@
     '全部圖層':'All layers','AI 企業':'AI companies','算力基建':'Computing infrastructure','211 高校':'Project 211 universities',
     '研究機構':'Research institutes','科技公司':'Tech companies','AI 晶片':'AI chips','開源生態':'Open source',
     '資料與評測':'Datasets & benchmarks','備案與登記':'Filings & registrations','AI 高教':'AI higher education',
+    '產業應用':'Industry applications','行業':'Sector','全部行業':'All sectors','進度':'Stage','全部進度':'All stages',
+    '篩選應用進度':'Filter by deployment stage','試點':'Pilot','已投入使用':'In operation',
     '城市級定位':'City-level locations','主題與地區索引':'Topic and region index','資料來源與收錄口徑':'Sources and coverage',
     '公告名稱':'Original listed name','公告單位':'Legal entity (as listed)','公告編號':'Official identifier',
     '公告表列日期':'Date in the official register','公告發布日':'Notice published','變更日':'Amendment date',

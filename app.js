@@ -12,6 +12,7 @@
   const layers = {
     all: ['全部圖層', '#efb474', 'atlas'],
     company: ['AI 企業', '#f2b57a', 'spark'],
+    application: ['產業應用', '#80d2a5', 'industry'],
     compute: ['算力基建', '#8dcabc', 'server'],
     university: ['211 高校', '#aebee8', 'cap'],
     research: ['研究機構', '#c4a3d9', 'lab'],
@@ -39,6 +40,7 @@
     lab:'<path d="M9 3h6m-5 0v7l-6 9q-.8 2 2 2h12q2.8 0 2-2l-6-9V3M8 15h8"/>',
     building:'<path d="M3 21h18M5 21V7l8-4v18m0-11h6v11M8 9h2m-2 4h2m-2 4h2m5-4h1m-1 4h1"/>',
     chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M9 18v4m6-4v4"/><rect x="10" y="10" width="4" height="4"/>',
+    industry:'<path d="M3 21V4h4l1 9 6-4v4l7-4v12H3Z M7 17h1m4 0h1m4 0h1"/>',
     code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>',
     next:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>'
   };
@@ -46,7 +48,9 @@
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const ext = (url,title) => '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a>';
   document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML=icon(el.dataset.icon));
-  const state = {view:'map',types:new Set(),province:'',cityFilter:'',subtype:'',query:'',city:'杭州',record:null,limit:45};
+  const state = {view:'map',types:new Set(),province:'',cityFilter:'',subtype:'',stage:'',query:'',city:'杭州',record:null,limit:45};
+  const stageNames = {pilot:'試點',operational:'已投入使用'};
+  const stageLabel = value => t(stageNames[value] || '');
   const cityNames = Object.keys(cities);
   const selectedLayer = () => state.types.size===1 ? [...state.types][0] : 'all';
   const typeMatch = r => !state.types.size || state.types.has(r.type);
@@ -54,6 +58,7 @@
     const terms=queryWords(state.query);
     return records.filter(r => typeMatch(r) && (!state.province || state.province===r.province)
       && (!state.cityFilter || state.cityFilter===r.city) && (!state.subtype || state.subtype===r.subtype)
+      && (!state.stage || state.stage===r.stage)
       && (!terms.length || matches(searchText.get(r.id),terms)));
   };
   const counts = () => {
@@ -87,7 +92,7 @@
 
   window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
   const norm = s => [...String(s).normalize('NFKC').toLowerCase()].map(c=>simplify[c]||c).join('').replace(/[\s·・.\-·]/g,'');
-  const searchText = new Map(records.map(r => [r.id,norm([r.name,r.city,cities[r.city].pinyin,r.province,r.subtype,layers[r.type][0],r.summary,r.provider,r.originalName,r.filing,r.date,r.nameEn,r.summaryEn,L.cityEn(r.city),L.provinceNames[r.province],window.ATLAS.subtypesEn?.[r.subtype],r.changedAt].filter(Boolean).join(' '))]));
+  const searchText = new Map(records.map(r => [r.id,norm([r.name,r.city,cities[r.city].pinyin,r.province,r.subtype,layers[r.type][0],r.summary,r.provider,r.originalName,r.filing,r.date,r.nameEn,r.summaryEn,L.cityEn(r.city),L.provinceNames[r.province],window.ATLAS.subtypesEn?.[r.subtype],r.changedAt,r.adopter,r.adopterEn,r.supplier,r.supplierEn,r.stage,stageNames[r.stage]].filter(Boolean).join(' '))]));
   const aliases = {'芯片':'晶片','数据中心':'數據中心','互联网':'互聯網','人工智慧':'人工智能','开源模型':'開放權重','阿里云':'阿里巴巴','英伟达':'英偉達','算力中心':'算力基建','大學':'大学'};
   const queryWords = text => text.trim().split(/\s+/).filter(Boolean).map(term=>{
     const key=norm(term);
@@ -97,7 +102,11 @@
   const matches = (str,terms) => terms.every(forms=>forms.some(word=>str.includes(word)));
   const mark = (type,cls) => '<span class="'+cls+'" style="--tone:'+layers[type][1]+'">'+icon(layers[type][2])+'</span>';
   const chevron = '<i class="row-chevron">'+icon('next')+'</i>';
-  const rowButton = r => '<button class="record-row" data-record="'+r.id+'">'+mark(r.type,'mark')+'<span class="txt"><strong>'+esc(recordName(r))+'</strong><small>'+esc(L.en ? subtype(r.subtype) : r.provider || r.subtype)+'</small></span>'+chevron+'</button>';
+  function rowSubtitle(r) {
+    if (r.type==='application') return subtype(r.subtype)+' · '+stageLabel(r.stage);
+    return L.en ? subtype(r.subtype) : r.provider || r.subtype;
+  }
+  const rowButton = r => '<button class="record-row" data-record="'+r.id+'">'+mark(r.type,'mark')+'<span class="txt"><strong>'+esc(recordName(r))+'</strong><small>'+esc(rowSubtitle(r))+'</small></span>'+chevron+'</button>';
   function renderLayers(){
     $('layers').innerHTML=Object.entries(layers).map(([id,[title,color,glyph]])=>{
       const active=id==='all'?!state.types.size:state.types.has(id);
@@ -117,9 +126,14 @@
     const regional=types.filter(r=>!state.province||r.province===state.province);
     setOptions('directory-province',types,'province',state.province,'全部省區');
     setOptions('filter-city',regional,'city',state.cityFilter,'全部城市');
-    setOptions('filter-subtype',regional.filter(r=>!state.cityFilter||r.city===state.cityFilter),'subtype',state.subtype,'全部細分類');
+    const applications=selectedLayer()==='application';
+    $('subtype-label').textContent=t(applications?'行業':'細分類');
+    $('filter-subtype').setAttribute('aria-label',applications?t('篩選行業','Filter by sector'):t('篩選細分類'));
+    setOptions('filter-subtype',regional.filter(r=>!state.cityFilter||r.city===state.cityFilter),'subtype',state.subtype,applications?'全部行業':'全部細分類');
+    $('stage-facet').hidden=!applications;
+    $('filter-stage').value=state.stage;
     $('directory-search').value=state.query;
-    $('clear-filters').disabled=!(state.types.size||state.province||state.cityFilter||state.subtype||state.query);
+    $('clear-filters').disabled=!(state.types.size||state.province||state.cityFilter||state.subtype||state.stage||state.query);
   }
   const emptyPanel = () => '<div class="filter-empty"><h2>'+t('沒有符合的條目','No matching entries')+'</h2><p>'+t('試試較短的關鍵字，或放寬地區與類別條件。','Try a shorter keyword or broaden the region and category filters.')+'</p><button data-clear="all">'+t('清除全部篩選','Clear all filters')+'</button></div>';
   const registryTime = r => r.changedAt || r.date || '';
@@ -144,13 +158,19 @@
     const related=activeRows().filter(x=>x.city===r.city && x.id!==r.id).sort((a,b)=>Number(b.type===r.type)-Number(a.type===r.type)).slice(0,4);
     const issueUrl = new URL('https://github.com/nickfast2025/china-ai-atlas/issues/new');
     issueUrl.search = new URLSearchParams({template:'atlas-update.yml',title:t('資料更新：','Data update: ')+recordName(r),entry:r.name+' (ID '+r.id+' · '+r.city+')'});
+    const caseFields=r.type==='application' ? [
+      [t('採用單位','Adopter'),L.en ? r.adopterEn || r.adopter : r.adopter],
+      [t('供應方','Supplier'),(L.en ? r.supplierEn || r.supplier : r.supplier) || t('來源未載明','Unspecified in the source')],
+      [t('應用進度','Deployment stage'),stageLabel(r.stage)]
+    ] : [];
     const fields=[
+      ...caseFields,
       [t('地圖位置','Map location'),r.province===r.city?city(r.city):province(r.province)+' · '+city(r.city)],
       [t('定位精度','Location precision'),t('城市代表點','City reference point')],
-      [t('公告名稱','Original listed name'),r.originalName || (L.en?r.name:null)],
+      [r.type==='application'?t('中文條目名','Chinese entry name'):t('公告名稱','Original listed name'),r.originalName || (L.en?r.name:null)],
       [t('公告單位'),r.provider],[t('公告編號'),r.filing],[t('公告表列日期'),r.date],
       [t('公告發布日'),r.published],[t('變更日'),r.changedAt],[t('原備案單位'),r.previousProvider],
-      [t('資料依據日期'),r.evidenceDate],[t('適用場景'),r.scenario]];
+      [r.type==='application'?t('來源發布日期','Source publication date'):t('資料依據日期'),r.evidenceDate],[t('適用場景'),r.scenario]];
     const meta=fields.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('');
     return '<button class="panel-back" data-city="'+esc(r.city)+'"><i>'+icon('back')+'</i>'+esc(t('返回'+r.city+'城市檔案','Back to '+city(r.city)))+'</button>'+mark(r.type,'detail-symbol')+
       '<h2 class="record-title">'+esc(recordName(r))+'</h2><div class="record-sub">'+layerName(r.type)+' · '+esc(subtype(r.subtype))+(L.en && r.enNameBasis==='filingIdentifier'?' · Filing identifier':'')+'</div><p class="detail-text">'+esc(entrySummary(r))+'</p>'+
@@ -220,21 +240,26 @@
     }
   }
   function selectLayer(layer){
+    const wasApplications=selectedLayer()==='application';
+    const includedApplications=state.types.has('application');
     if(layer==='all')state.types.clear();
     else if(state.types.has(layer))state.types.delete(layer);
     else state.types.add(layer);
     if(state.types.size===Object.keys(layers).length-1)state.types.clear();
+    const applications=selectedLayer()==='application';
+    if(!applications)state.stage='';
+    if(wasApplications!==applications || (includedApplications && state.subtype && !records.some(r=>typeMatch(r) && r.subtype===state.subtype)))state.subtype='';
     applyFilters();
   }
   function clearFilters(){
-    state.types.clear();Object.assign(state,{query:'',province:'',cityFilter:'',subtype:'',city:'杭州'});
+    state.types.clear();Object.assign(state,{query:'',province:'',cityFilter:'',subtype:'',stage:'',city:'杭州'});
     applyFilters();
   }
   function renderDirectory(){
     const rows=activeRows();
     if(selectedLayer()==='service')rows.sort(newestRegistry);
     $('directory-total').textContent=rows.length+t(' 項條目',' entries')+(coverageLine()?' · '+coverageLine():'');
-    $('directory-list').innerHTML=rows.slice(0,state.limit).map(r=>'<button class="dir-row" data-record="'+r.id+'">'+mark(r.type,'index-mark')+'<span><strong>'+esc(recordName(r))+'</strong><small>'+esc(L.en ? subtype(r.subtype) : r.provider || r.subtype)+'</small></span><span class="dir-category" style="--tone:'+layers[r.type][1]+'">'+layerName(r.type)+'</span><span class="dir-city">'+esc(city(r.city))+'</span>'+chevron+'</button>').join('')||'<p class="empty">'+t('沒有符合的條目。可更換圖層、地區或搜尋詞。','No matching entries. Try a different layer, region or keyword.')+'</p>';
+    $('directory-list').innerHTML=rows.slice(0,state.limit).map(r=>'<button class="dir-row" data-record="'+r.id+'">'+mark(r.type,'index-mark')+'<span><strong>'+esc(recordName(r))+'</strong><small>'+esc(rowSubtitle(r))+'</small></span><span class="dir-category" style="--tone:'+layers[r.type][1]+'">'+layerName(r.type)+'</span><span class="dir-city">'+esc(city(r.city))+'</span>'+chevron+'</button>').join('')||'<p class="empty">'+t('沒有符合的條目。可更換圖層、地區或搜尋詞。','No matching entries. Try a different layer, region or keyword.')+'</p>';
     $('more-records').hidden=rows.length<=state.limit;
   }
   function closeSearch(){
@@ -262,6 +287,7 @@
     const section=(title,body)=>'<section><h3>'+title+'</h3><p>'+body+'</p></section>';
     $('guide-body').innerHTML='<div class="guide-stats">'+stats.map(([v,label])=>'<span><strong>'+v+'</strong>'+label+'</span>').join('')+'</div>'+
       section(t('收錄範圍','Coverage'),countsList+'. '+t('企業、設施與研究機構選錄有公開來源的代表案例。','Companies, facilities and research institutions are selected from public sources.'))+
+      section(t('產業應用案例','Industry application cases'),t('案例按實施城市定位。每筆列出採用單位、具體用途，以及公開來源在發布當日記載的進度。「試點」表示正在限定範圍驗證，「已投入使用」表示已有實際作業紀錄。供應方按來源具名資訊收錄。單選產業應用圖層可按行業和進度篩選。','Cases are mapped to the city where the AI is used. Each identifies the adopting organization, the task and the stage reported on the source publication date. Pilot means use in a limited trial. In operation means the source documents use in actual operations. Suppliers are named when identified by the source. Select the Industry applications layer on its own to filter by sector and stage.'))+
       section(t('備案與登記的資料日期','Filing and registration dates'),t('國家網信辦於 '+c.nationalPublished+' 發布全國公告，統計至 '+c.nationalThrough+'，累計 '+c.services+' 款服務備案、'+c.apps+' 款應用或功能登記。圖志選錄可定位的條目，並另補上海、江蘇地方公告。查核日期為 '+c.checkedAt+'。','The national notice published on '+c.nationalPublished+' covers filings through '+c.nationalThrough+': '+c.services+' filed services and '+c.apps+' registered apps or features nationwide. The map includes entries that can be located in a city, with additional local notices from Shanghai and Jiangsu. Sources checked on '+c.checkedAt+'.')+'<br>'+sources.map(([url,title])=>ext(url,title)).join(' · '))+
       section(t('地點與項目如何相連','How locations are assigned'),t('地圖使用城市代表點。企業按總部或辦公地、開源項目按發起團隊、設施按營運地定位。跨城市算力集群使用條目所述的代表城市。','Markers use city reference points. Companies are mapped by their headquarters or local office, open projects by the founding team, and facilities by their operating location. Cross-city clusters use the representative city identified in their entries.'))+
       section(t('高校名錄','University coverage'),t('原 211 工程名單中的地質、礦業與石油大學，各按兩所不同辦學實體定位，合計 115 筆。AI 高教收錄教育部 2019 年度 AI 本科備案院校，以及近期由校方正式公布的教育動態。','The historical Project 211 list is mapped as 115 institutions. The geosciences, mining and petroleum universities each have two distinct institutions. The AI higher education layer includes undergraduate AI programs approved in the 2019 round and later developments documented by universities.')+' '+ext('https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html',t('教育部原名單','Ministry of Education list'))) +
@@ -272,6 +298,7 @@
   $('directory-province').addEventListener('change',()=>{state.province=$('directory-province').value;state.cityFilter='';applyFilters();});
   $('filter-city').addEventListener('change',()=>{state.cityFilter=$('filter-city').value;applyFilters({locate:true});});
   $('filter-subtype').addEventListener('change',()=>{state.subtype=$('filter-subtype').value;applyFilters();});
+  $('filter-stage').addEventListener('change',()=>{state.stage=$('filter-stage').value;applyFilters();});
   $('directory-search').addEventListener('input',()=>{state.query=$('directory-search').value;applyFilters();});
   $('clear-filters').addEventListener('click',clearFilters);
   $('more-records').addEventListener('click',()=>{state.limit+=45;renderDirectory();});

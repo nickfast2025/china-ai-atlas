@@ -6,6 +6,7 @@ Each PR includes a dated note in `changes/`. Notes on `main` describe merged ver
 
 | 日期 / Date | 變化 / Change |
 | --- | --- |
+| 2026-11-28 | [產業應用圖層：18 個案例 / Industry applications: 18 cases](changes/2026-11-28-industry-applications.md) |
 | 2026-11-28 | [雙語版、備案補錄與社群審閱 / Bilingual edition, registry updates and community review](changes/2026-11-28-bilingual-atlas.md) |
 | 2026-11-28 | [首版 / Initial source edition](https://github.com/nickfast2025/china-ai-atlas/commit/1c722ad0c628e2369e579482f2969378353a0d2d) · 989 筆 / entries, 112 個城市與地區 / cities and regions |
 

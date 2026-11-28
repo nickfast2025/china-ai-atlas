@@ -17,6 +17,10 @@ Open an entry in the atlas and select **Suggest a correction** (回報這筆資�
 
 To preview locally, run `python scripts/build.py` and open `index.html`. Only the project sources need to be committed.
 
+## Add an industry application
+
+For an industry application, name the organization using AI, the task and the city where it takes place. Link to a dated account from the adopter, supplier or public authority that supports the reported stage. Use `pilot` for a limited trial and `operational` for documented use in the organization's work. Supply the adopter in both languages. Both supplier fields may be `null` when the source does not establish a supplier. If a pilot enters regular use, update the existing entry and link both sources in the change note.
+
 ## Check an official notice
 
 As of November 28, 2026, the latest reviewed national notice was published on November 20 and covers filings through October 31. The atlas also incorporates individual November notices from local regulators. [National notice](https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm)

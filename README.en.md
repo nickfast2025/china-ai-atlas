@@ -8,7 +8,7 @@ Explore China's AI companies, computing facilities, research institutes, univers
 
 ## November 28, 2026 snapshot
 
-The map contains **2,110 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
+The map contains **2,128 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
 
 | Layer | Entries | Layer | Entries |
 | --- | ---: | --- | ---: |
@@ -17,6 +17,9 @@ The map contains **2,110 entries across 130 cities and regions**. The size of a 
 | Computing infrastructure | 108 | Datasets and benchmarks | 18 |
 | Research institutes | 43 | Filings and registrations | 1,530 |
 | Former Project 211 universities | 115 | AI higher education | 144 |
+| Industry applications | 18 | | |
+
+**Where is AI in use?** Select **Industry applications** on its own to filter by sector, deployment stage, province and city. For example, select **Transport** and **In operation** to find AI-assisted berth scheduling at Qingdao Port. The first 18 cases cover 15 cities and are mapped where the work takes place. Each profile identifies the adopting organization, the task, any supplier named by the source and the publication date supporting the reported stage. [Qingdao Port source](https://www.mot.gov.cn/zhuanti/2026shiwuwuguihua/202609/t20260904_4223789.html)
 
 **Filings and registrations.** The map includes 787 filed services and 743 registered applications. At the November 28 review, the most recent national notice was published on November 20 and covered records through **October 31**. Nationwide cumulative totals stood at 1,245 services and 955 applications. The atlas reviewed seven national annexes covering September 2025 through October 2026. A further 315 records from these annexes still need city-level evidence. The national totals cover all filing periods. The map count covers the entries that have been included and located. [Latest national notice](https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm) · [National annex archive](https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm) · [Records awaiting a location](data/pending-locations.json)
 
