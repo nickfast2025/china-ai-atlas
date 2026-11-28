@@ -161,7 +161,8 @@
       if (labels.length >= visibleLimit && !m.selected) break;
       const fontSize = m.selected ? 14 : width < 550 ? 11 : 13;
       context.font = (m.selected ? '700 ' : '600 ') + fontSize + 'px '+labelFont;
-      const text = m.selected ? m.name+' · '+m.count : m.name;
+      const name = window.atlasLocale.city(m.name);
+      const text = m.selected ? name+' · '+m.count : name;
       const w = context.measureText(text).width + (m.selected ? 17 : 5);
       const h = fontSize + (m.selected ? 11 : 6), gap = m.radius + (m.selected ? 9 : 4);
       const offsets = [[gap,-h/2],[-w-gap,-h/2],[-w/2,-h-gap],[-w/2,gap],[gap,-h-gap],[gap,gap],[-w-gap,-h-gap],[-w-gap,gap]];
@@ -180,7 +181,7 @@
     context.textAlign = 'center'; context.textBaseline = 'middle';
     for (const [name, x, y] of regionAnchors) {
       const [px, py] = position(x,y);
-      const text = name.split('').join(' ');
+      const text = window.atlasLocale.en ? window.atlasLocale.province(name) : name.split('').join(' ');
       const w = context.measureText(text).width + 5;
       const rect = {x:px-w/2,y:py-8,w,h:16};
       if (occupied.some(o=>overlaps(rect,o)) || markers.some(m=>m.x>rect.x-5 && m.x<rect.x+w+5 && Math.abs(m.y-py)<12)) continue;
@@ -229,7 +230,7 @@
     const occupied=chooseLabels(protectedBoxes());
     regionNames(occupied);drawMarkers();
     const km=[5,10,20,50,100,200,500,1000,2000].filter(v=>v*fit*camera.zoom<85).pop()||5;
-    scaleBar.textContent='約 '+km+' km';
+    scaleBar.textContent=window.atlasLocale.t('約 ','≈ ')+km+' km';
     scaleBar.style.setProperty('--scale-width',(km*fit*camera.zoom)+'px');
     zoomOut.disabled=camera.zoom<=.85; zoomIn.disabled=camera.zoom>=8;
   }
@@ -265,7 +266,7 @@
     }
     const city=hit(p.x,p.y), prev=hoverName;
     if (city) {
-      hoverName=city.name;tip.textContent=city.name+' · '+city.count+' 項條目';tip.hidden=false;
+      hoverName=city.name;tip.textContent=window.atlasLocale.city(city.name)+' · '+city.count+window.atlasLocale.t(' 項條目',' entries');tip.hidden=false;
       tip.style.left=clamp(p.x+13,4,width-tip.offsetWidth-4)+'px';
       tip.style.top=clamp(p.y+14,4,height-tip.offsetHeight-4)+'px';
     } else hideTip();

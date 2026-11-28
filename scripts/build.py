@@ -46,7 +46,7 @@ def main():
         media[name] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     html = html.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
     html = html.replace('src="inset.webp"', 'src="' + media.pop("inset") + '"')
-    for name in ("data", "app", "map"):
+    for name in ("data", "locale", "app", "map"):
         if name == "data":
             code = "window.ATLAS_ASSETS=" + json.dumps(media, separators=(",", ":")) + ";\n" + data_js
         else:

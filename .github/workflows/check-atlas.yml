@@ -1,0 +1,75 @@
+name: Atlas checks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: 核對資料與變更紀錄 / Atlas data and change note
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          path: candidate
+          persist-credentials: false
+      - name: Read the proposed merge as data
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # The shallow checkout contains the synthetic merge and both event parents.
+          test "$(git -C candidate rev-parse HEAD^1)" = "$BASE_SHA"
+          test "$(git -C candidate rev-parse HEAD^2)" = "$HEAD_SHA"
+          git -C candidate diff --diff-filter=AM --name-only -z "$BASE_SHA" HEAD -- ':(glob)changes/*.md' > "$RUNNER_TEMP/atlas-notes"
+          git -C candidate cat-file blob HEAD:data/atlas.json > "$RUNNER_TEMP/atlas-input.json"
+      - name: Validate sources, geography, identifiers and change note
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          from urllib.parse import urlsplit
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          changed = (temp / "atlas-notes").read_bytes().split(b"\0")
+          def note_has_text(path):
+              # Inspect Git blobs, including the mode, without following paths in the checkout.
+              spec = b"HEAD:" + path
+              entry = subprocess.check_output(["git", "-C", "candidate", "ls-tree", "-z", "HEAD", "--", path])
+              if not entry.startswith((b"100644 blob ", b"100755 blob ")):
+                  return False
+              note = subprocess.check_output(["git", "-C", "candidate", "cat-file", "blob", spec])
+              return bool(note.decode("utf-8-sig").strip())
+
+          if not any(note_has_text(path) for path in changed if path):
+              raise SystemExit("Add a non-empty Markdown change note under changes/ in this PR.")
+          with (temp / "atlas-input.json").open(encoding="utf-8-sig") as f:
+              data = json.load(f)
+          seen_ids, filings = set(), set()
+          for index, row in enumerate(data["records"]):
+              rid = row.get("id")
+              if type(rid) is not int or rid in seen_ids:
+                  raise SystemExit(f"Invalid or repeated ID at records[{index}].")
+              seen_ids.add(rid)
+              for field in ("name", "nameEn", "type", "subtype", "city", "province", "summary",
+                            "summaryEn", "sourceTitle", "url"):
+                  if not isinstance(row.get(field), str) or not row[field].strip():
+                      raise SystemExit(f"Missing {field} in record {rid}.")
+              sub_en = data.get("subtypesEn", {}).get(row["subtype"])
+              if not isinstance(sub_en, str) or not sub_en.strip():
+                  raise SystemExit(f"Missing English category for record {rid}.")
+              url = urlsplit(row["url"])
+              if url.scheme not in ("https", "http") or not url.hostname:
+                  raise SystemExit(f"Invalid source URL in record {rid}.")
+              if data["cities"].get(row["city"], {}).get("province") != row["province"]:
+                  raise SystemExit(f"City/province mismatch in record {rid}.")
+              if row["type"] == "service":
+                  filing = "".join(row.get("filing", "").split()).casefold()
+                  if not filing or filing in filings:
+                      raise SystemExit(f"Missing or repeated official filing in record {rid}.")
+                  filings.add(filing)
+          if not seen_ids:
+              raise SystemExit("The atlas has no records.")
+          print(f"Validated {len(seen_ids)} records and {len(filings)} official filings.")
+          PY
