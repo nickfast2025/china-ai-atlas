@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 -I - <<'PY'
           import json
+          from datetime import date
           import os
           from pathlib import Path
           import subprocess
@@ -64,6 +65,19 @@ jobs:
                   raise SystemExit(f"Invalid source URL in record {rid}.")
               if data["cities"].get(row["city"], {}).get("province") != row["province"]:
                   raise SystemExit(f"City/province mismatch in record {rid}.")
+              if row["type"] == "application":
+                  for field in ("adopter", "adopterEn"):
+                      if not isinstance(row.get(field), str) or not row[field].strip():
+                          raise SystemExit(f"Missing {field} in application {rid}.")
+                  if row.get("stage") not in ("pilot", "operational"):
+                      raise SystemExit(f"Invalid deployment stage in application {rid}.")
+                  try:
+                      date.fromisoformat(row["evidenceDate"])
+                  except (KeyError, TypeError, ValueError):
+                      raise SystemExit(f"Invalid source publication date in application {rid}.")
+                  suppliers = [row.get(k) for k in ("supplier", "supplierEn")]
+                  if suppliers != [None, None] and not all(isinstance(s, str) and s.strip() for s in suppliers):
+                      raise SystemExit(f"Provide a supplier in both languages or leave it unknown in application {rid}.")
               if row["type"] == "service":
                   filing = "".join(row.get("filing", "").split()).casefold()
                   if not filing or filing in filings:

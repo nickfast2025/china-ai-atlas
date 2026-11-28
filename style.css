@@ -33,7 +33,11 @@ html[lang="en"] .brand h1 { letter-spacing: 0; }
 html[lang="en"] .brand small { display: none; }
 html[lang="en"] .guide-stats { flex-wrap: wrap; }
 .record-title, .source-card, .record-meta dd { overflow-wrap: anywhere; }
+@media (min-width: 781px) and (max-width: 1100px) {
+  .facet-bar:has(#stage-facet:not([hidden])) { flex-wrap: wrap; }
+}
 @media (max-width: 780px) {
+  .facet-bar:has(#stage-facet:not([hidden])) .keyword { grid-column: 1 / -1; }
   .masthead { column-gap: 8px; }
   #language-switch { padding: .35rem .48rem; }
   html[lang="en"] .navigation { gap: 18px; }

@@ -29,7 +29,10 @@
       <span class="facet-heading"><i data-icon="sliders"></i>篩選</span>
       <label class="facet"><span>省區</span><select id="directory-province" aria-label="篩選省級地區"></select></label>
       <label class="facet"><span>城市</span><select id="filter-city" aria-label="篩選城市"></select></label>
-      <label class="facet subtype"><span>細分類</span><select id="filter-subtype" aria-label="篩選細分類"></select></label>
+      <label class="facet subtype"><span id="subtype-label">細分類</span><select id="filter-subtype" aria-label="篩選細分類"></select></label>
+      <label class="facet" id="stage-facet" hidden><span>進度</span><select id="filter-stage" aria-label="篩選應用進度">
+        <option value="">全部進度</option><option value="pilot">試點</option><option value="operational">已投入使用</option>
+      </select></label>
       <label class="facet keyword"><i data-icon="search"></i><input type="search" id="directory-search" placeholder="名稱、單位或關鍵字" aria-label="篩選名稱、單位或關鍵字"></label>
       <button id="clear-filters" type="button" disabled>清除篩選</button>
     </div>
