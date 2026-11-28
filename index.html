@@ -17,6 +17,7 @@
       <button class="nav-item" data-view="directory"><i data-icon="index"></i>條目名錄</button>
       <button class="nav-item" data-view="guide"><i data-icon="book"></i>編纂說明</button>
     </nav>
+    <button type="button" id="language-switch" lang="en" aria-label="Switch to English">English</button>
     <div class="global-search">
       <i data-icon="search"></i><input type="search" id="search" autocomplete="off" placeholder="搜尋城市、機構或模型" aria-label="搜尋城市、機構或模型" aria-controls="search-results" aria-expanded="false"><kbd>/</kbd>
       <div id="search-results" class="search-results" hidden></div>
@@ -53,6 +54,6 @@
   </main>
   <main id="guide-view" class="page-view" hidden><div class="page-inner guide"><div class="eyebrow"><span></span>EDITORIAL NOTES</div><h2>編纂說明</h2><div id="guide-body"></div></div></main>
   <footer><span class="foot-brand"><i data-icon="atlas"></i>中國 AI 圖志</span><span id="footer-mode">城市級定位</span><span class="foot-spacer"></span><span class="scale" id="scale"></span><span class="datum">ALBERS 等積投影</span><button data-view="guide">資料與底圖</button></footer>
-  <script src="data.js"></script><script src="app.js"></script><script src="map.js"></script>
+  <script src="data.js"></script><script src="locale.js"></script><script src="app.js"></script><script src="map.js"></script>
 </body>
 </html>
