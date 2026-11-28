@@ -239,12 +239,12 @@
         button.style.setProperty('--star',group.color);
         button.title=group.label+' · '+group.count;
         button.setAttribute('aria-label',button.title); button.setAttribute('aria-pressed',String(group.type===window.atlasUI.webType));
-        button.textContent='✦'; const count=document.createElement('small');count.textContent=group.count;button.append(count);
+        button.innerHTML=group.symbol; const count=document.createElement('small');count.textContent=group.count;button.append(count);
         button.onclick=()=>window.atlasUI.chooseStar(group.type);
         web.append(button);
       }
     }
-    context.save(); context.lineWidth=1;context.strokeStyle='rgba(145,213,224,.58)';
+    context.save(); context.lineWidth=.85;context.strokeStyle='rgba(164,211,220,.32)';
     const points=[...web.children].map(b=>[cx+parseFloat(b.style.left),cy+parseFloat(b.style.top)]);
     for(const [x,y] of points){context.beginPath();context.moveTo(marker.x,marker.y);context.lineTo(x,y);context.stroke();}
     if(points.length>2){context.beginPath();points.forEach(([x,y],i)=>i?context.lineTo(x,y):context.moveTo(x,y));context.closePath();context.stroke();}

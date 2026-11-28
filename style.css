@@ -40,7 +40,8 @@ html[lang="en"] .guide-stats { flex-wrap: wrap; }
 }
 
 .city-star-web{position:absolute;z-index:4;width:0;height:0;pointer-events:none}
-.city-star-web button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border:1px solid var(--star);border-radius:50%;background:#102326;color:var(--star);width:32px;height:32px;padding:0;font:24px/1 system-ui;box-shadow:0 0 10px color-mix(in srgb,var(--star) 45%,transparent);cursor:pointer;animation:star-appear .2s ease-out}
+.city-star-web button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--star) 55%,#243335);border-radius:8px;background:color-mix(in srgb,var(--star) 12%,#142225);color:var(--star);width:32px;height:32px;padding:0;font:24px/1 system-ui;box-shadow:0 2px 5px #10202366;cursor:pointer;animation:star-appear .2s ease-out}
+.city-star-web svg{display:block;width:21px;height:21px;pointer-events:none}
 .city-star-web small{position:absolute;font:600 10px/1.2 system-ui;top:22px;left:18px;background:#112124;color:white;border-radius:4px;padding:1px 3px}
 .city-star-web button:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid var(--star);outline-offset:2px}
 @keyframes star-appear{from{opacity:0;scale:.6}to{opacity:1;scale:1}}

@@ -69,7 +69,7 @@
     for (const row of rows) if (row.city === webCity) totals.set(row.type, (totals.get(row.type) || 0) + 1);
     if (!totals.has(webType)) webType = '';
     for (const [type, [label, color]] of Object.entries(layers)) {
-      if (totals.has(type)) webGroups.push({type, label:t(label), color, count:totals.get(type)});
+      if (totals.has(type)) webGroups.push({type, label:t(label), color, symbol:icon(layers[type][2]), count:totals.get(type)});
     }
   }
   function chooseStar(type) {
