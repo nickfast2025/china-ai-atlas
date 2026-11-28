@@ -36,6 +36,10 @@ python -m http.server 8000 --bind 127.0.0.1
 
 預覽網址的 `?lang=en` 會直接開啟英文介面。[中文預覽](http://127.0.0.1:8000/?lang=zh) · [英文預覽](http://127.0.0.1:8000/?lang=en)
 
+## 每日巡查與版本審閱
+
+本版合併至 `main` 後，GitHub Actions 排定在北京時間每日 08:35 掃描全國備案公告、指定的官方更新來源與未合併 PR。執行摘要及 JSON 保留每個來源的核對結果。維護者在 09:00 的 Codex 例行審閱中核對資料與網友 PR，新增或修訂先進審閱分支，最終由 nickfast2025 決定合併。[每日巡查](.github/workflows/daily-sources.yml) · [待審 PR](https://github.com/nickfast2025/china-ai-atlas/pulls)
+
 ## 怎麼收錄與翻譯
 
 - 原 211 名錄按辦學實體分列地質、礦業、石油三組異地高校。AI 高教層含 142 筆教育部 2019 年度備案的人工智能本科專業與兩個 2026 年的人工智能學院條目。院校、專業與學院可從細分類區分。[原 211 名單](https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html) · [2019 年專業備案](https://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202003/W020200303365402032446.pdf) · [2026 年高校名單](https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/t20260618_1441074.html)

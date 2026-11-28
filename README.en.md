@@ -50,3 +50,7 @@ Select **Suggest a correction** on an entry, describe the change and share a sou
 Include a Markdown note in `changes/` with each pull request. Give the date, the change and the supporting evidence. CI checks the data and change note. Repository owner nickfast2025 makes the final merge decision after source review. The changelog indexes updates by version. [Change notes](changes/) · [Changelog](CHANGELOG.md)
 
 The source dataset stores entries and stable integer IDs in `records`, city locations and projected coordinates in `cities`, provinces in `provinces` and Chinese character mappings for search in `simplify`. After editing the source file, run the build to generate browser data and the portable map. [Source dataset](data/atlas.json) · [Interface](app.js) · [Map code](map.js)
+
+## Daily checks and version review
+
+After this edition reaches `main`, GitHub Actions is scheduled to scan the national filing index, selected official update sources and open PRs at 08:35 China Standard Time each day. Its summary and JSON artifact show the outcome for each source. A separate 09:00 Codex review checks proposed data changes and community PRs. Repository owner nickfast2025 makes the final merge decision. [Daily workflow](.github/workflows/daily-sources.yml) · [Open PRs](https://github.com/nickfast2025/china-ai-atlas/pulls)
