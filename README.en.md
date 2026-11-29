@@ -2,7 +2,7 @@
 
 **[Explore the interactive map](https://zhongguo-ai-tuzhi-gn26.maple-crab-5605.chatgpt.site/?lang=en)**
 
-[繁體中文](README.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.en.md)
+[简体中文](README.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.en.md)
 
 Explore China's AI companies, computing facilities, research institutes, universities, models and datasets on an interactive offline map. Select a city to open its profile. Combine layers with province, city, category and keyword filters. For example, select computing infrastructure and research institutes, then choose Zhejiang and Hangzhou to see both in the same city. Each entry links to a source.
 

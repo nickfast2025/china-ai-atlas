@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    name: 核對資料與變更紀錄 / Atlas data and change note
+    name: 核对资料与变更纪录 / Atlas data and change note
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

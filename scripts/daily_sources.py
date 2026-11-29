@@ -197,36 +197,36 @@ def scan(atlas, read=fetch):
 
 
 def summary(report):
-    statuses = {"new": "有較新資料 / Newer evidence", "current": "已比對 / Compared",
-                "observed": "已取得 / Observed", "empty": "無公開發版 / No published releases",
-                "error": "查核失敗 / Check failed"}
-    lines = ["# 每日來源巡查 / Daily source scan", "", report["checkedUtc"], "",
-             "比對範圍 / Compared against the atlas: 國家網信辦公告期、DeepSeek 公告日期。"
+    statuses = {"new": "有较新资料 / Newer evidence", "current": "已比对 / Compared",
+                "observed": "已取得 / Observed", "empty": "无公开发版 / No published releases",
+                "error": "查核失败 / Check failed"}
+    lines = ["# 每日来源巡查 / Daily source scan", "", report["checkedUtc"], "",
+             "比对范围 / Compared against the atlas: 国家网信办公告期、DeepSeek 公告日期。"
              " GitHub tags without dated release evidence are observations only.", ""]
     for name, row in report["sources"].items():
         lines.append(f"### {name} · {statuses[row['status']]}")
         lines.append("")
         if row["status"] == "error":
-            lines.append("無法確認是否變動 / Change unknown. <code>" + escape(row["error"]) + "</code>")
+            lines.append("无法确认是否变动 / Change unknown. <code>" + escape(row["error"]) + "</code>")
         elif name == "CAC":
-            lines.append(f"圖志 / Atlas: {row['atlasThrough']} · 公告 / Latest: {row['latestPeriod']}")
+            lines.append(f"图志 / Atlas: {row['atlasThrough']} · 公告 / Latest: {row['latestPeriod']}")
             lines.extend("- " + month for month in row["newPeriods"])
         elif name == "DeepSeek":
-            lines.append(f"圖志 / Atlas: {row['atlasThrough'] or '未記錄 / undated'} · 公告 / Latest: {row['latestDate']}")
+            lines.append(f"图志 / Atlas: {row['atlasThrough'] or '未记录 / undated'} · 公告 / Latest: {row['latestDate']}")
             lines.extend(f"- {item['date']} · <code>{escape(item['title'])}</code>" for item in row["newReleases"])
         elif name == "Pull requests":
-            lines.append(f"待審 / Open: {len(row['items'])}" + ("+ (清單上限 / limit reached)" if row["limitReached"] else ""))
+            lines.append(f"待审 / Open: {len(row['items'])}" + ("+ (清单上限 / limit reached)" if row["limitReached"] else ""))
             for pr in row["items"][:15]:
                 number = pr["number"]
-                state = "草稿 / draft" if pr["draft"] else "待審 / open"
+                state = "草稿 / draft" if pr["draft"] else "待审 / open"
                 lines.append(f"- [#{number}](https://github.com/{PROJECT}/pull/{number}) ({state}) · <code>{escape(pr['title'])}</code>")
             if len(row["items"]) > 15:
-                lines.append("詳見 JSON / See JSON for the remaining entries.")
+                lines.append("详见 JSON / See JSON for the remaining entries.")
         elif "tag" in row:
-            pre = " · 預發布 / prerelease" if row["prerelease"] else ""
+            pre = " · 预发布 / prerelease" if row["prerelease"] else ""
             lines.append(f"<code>{escape(row['tag'])}</code> · {row['published']}{pre}")
         if "url" in row:
-            lines.append(f"[查看來源 / Source]({row['url']})")
+            lines.append(f"[查看来源 / Source]({row['url']})")
         lines.append("")
     return "\n".join(lines)
 

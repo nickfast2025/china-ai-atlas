@@ -10,11 +10,11 @@
   const widthKm = 4905, heightKm = 4200;
   const home = { x: 2450, y: 2090 };
   const camera = { ...home, zoom: 1 };
-  const major = ['北京', '上海', '杭州', '深圳', '成都', '武漢', '西安', '烏魯木齊', '哈爾濱', '昆明', '蘭州', '廣州', '南京', '拉薩'];
+  const major = ['北京', '上海', '杭州', '深圳', '成都', '武汉', '西安', '乌鲁木齐', '哈尔滨', '昆明', '兰州', '广州', '南京', '拉萨'];
   const regionAnchors = [
     ['新疆', 960, 1510], ['西藏', 960, 2620], ['青海', 1800, 2200],
-    ['內蒙古', 3370, 1150], ['黑龍江', 4230, 470], ['四川', 2250, 2670],
-    ['甘肅', 2040, 1680], ['雲南', 2160, 3460], ['廣西', 2940, 3500], ['臺灣', 4320, 3220]
+    ['内蒙古', 3370, 1150], ['黑龙江', 4230, 470], ['四川', 2250, 2670],
+    ['甘肃', 2040, 1680], ['云南', 2160, 3460], ['广西', 2940, 3500], ['台湾', 4320, 3220]
   ];
   const labelFont = '"Microsoft JhengHei","PingFang TC",sans-serif';
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -265,7 +265,7 @@
     const occupied=chooseLabels(protectedBoxes());
     regionNames(occupied);drawMarkers();drawWeb();
     const km=[5,10,20,50,100,200,500,1000,2000].filter(v=>v*fit*camera.zoom<85).pop()||5;
-    scaleBar.textContent=window.atlasLocale.t('約 ','≈ ')+km+' km';
+    scaleBar.textContent=window.atlasLocale.t('约 ','≈ ')+km+' km';
     scaleBar.style.setProperty('--scale-width',(km*fit*camera.zoom)+'px');
     zoomOut.disabled=camera.zoom<=.85; zoomIn.disabled=camera.zoom>=8;
   }
@@ -301,7 +301,7 @@
     }
     const city=hit(p.x,p.y), prev=hoverName;
     if (city) {
-      hoverName=city.name;tip.textContent=window.atlasLocale.city(city.name)+' · '+city.count+window.atlasLocale.t(' 項條目',' entries');tip.hidden=false;
+      hoverName=city.name;tip.textContent=window.atlasLocale.city(city.name)+' · '+city.count+window.atlasLocale.t(' 项条目',' entries');tip.hidden=false;
       tip.style.left=clamp(p.x+13,4,width-tip.offsetWidth-4)+'px';
       tip.style.top=clamp(p.y+14,4,height-tip.offsetHeight-4)+'px';
     } else hideTip();

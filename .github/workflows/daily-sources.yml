@@ -1,4 +1,4 @@
-name: 每日來源巡查 / Daily source scan
+name: 每日来源巡查 / Daily source scan
 on:
   schedule:
     - cron: '35 0 * * *'
@@ -16,11 +16,11 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: 核對來源與待審 PR / Read sources and open PRs
+      - name: 核对来源与待审 PR / Read sources and open PRs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 -I scripts/daily_sources.py "$RUNNER_TEMP/daily-sources.json" "$GITHUB_STEP_SUMMARY"
-      - name: 保存巡查結果 / Save scan results
+      - name: 保存巡查结果 / Save scan results
         if: always()
         uses: actions/upload-artifact@v7
         with:
