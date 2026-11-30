@@ -1,5 +1,7 @@
 # 版本纪录 · Version history
 
+- 2026-11-30 · [融资与上市 / Funding & listings](changes/2026-11-30-capital.md)
+
 - 2026-11-29 · [简体中文界面与文档 / Simplified Chinese](changes/2026-11-29-simplified-chinese.md)
 
 每个 PR 都附一份位于 `changes/` 的变更纪录。进入 `main` 的纪录可追溯到已合并的版本；待审修改及其讨论留在各自的 PR。

@@ -36,6 +36,11 @@
       <label class="facet keyword"><i data-icon="search"></i><input type="search" id="directory-search" placeholder="名称、单位或关键字" aria-label="筛选名称、单位或关键字"></label>
       <button id="clear-filters" type="button" disabled>清除筛选</button>
     </div>
+    <div id="capital-filters" hidden>
+      <details><summary id="investor-caption">投资机构</summary><div id="investor-list"></div></details>
+      <label><span>融资年份</span><select id="capital-year"></select></label>
+      <label><span>上市状态</span><select id="capital-status"></select></label>
+    </div>
   </section>
   <main id="map-view">
     <section id="map-frame" aria-label="中国 AI 生态互动地图">

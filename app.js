@@ -12,6 +12,7 @@
   const layers = {
     all: ['全部图层', '#efb474', 'atlas'],
     company: ['AI 企业', '#f2b57a', 'spark'],
+    capital: ['融资与上市', '#e8c064', 'trend'],
     application: ['产业应用', '#80d2a5', 'industry'],
     compute: ['算力基建', '#8dcabc', 'server'],
     university: ['211 高校', '#aebee8', 'cap'],
@@ -41,6 +42,7 @@
     building:'<path d="M3 21h18M5 21V7l8-4v18m0-11h6v11M8 9h2m-2 4h2m-2 4h2m5-4h1m-1 4h1"/>',
     chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M9 18v4m6-4v4"/><rect x="10" y="10" width="4" height="4"/>',
     industry:'<path d="M3 21V4h4l1 9 6-4v4l7-4v12H3Z M7 17h1m4 0h1m4 0h1"/>',
+    trend:'<path d="M3 4v16h18M6 15l5-5 4 3 6-8m-5 0h5v5"/>',
     code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>',
     next:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>'
   };
@@ -53,7 +55,69 @@
   const stageLabel = value => t(stageNames[value] || '');
   const cityNames = Object.keys(cities);
   const selectedLayer = () => state.types.size===1 ? [...state.types][0] : 'all';
-  const typeMatch = r => !state.types.size || state.types.has(r.type);
+  const investors = window.ATLAS.capitalInvestors || {};
+  const investorName = id => L.en ? investors[id].nameEn : investors[id].name;
+  const investorKinds = {
+    vc:['风险投资','Venture capital'], corporate:['产业资本','Corporate capital'],
+    public:['政府基金','Government fund'], investment:['投资机构','Investment firm']
+  };
+  const markets = {STAR:['上交所科创板','SSE STAR Market'], HKEX:['港交所','HKEX'], NASDAQ:['纳斯达克','Nasdaq']};
+  const statusNames = {listed:['已上市','Listed'], filed:['已递表','Filed'], delisted:['已退市','Delisted'], unknown:['上市状态待核实','Listing unverified']};
+  const capitalFilter = {investors:new Set(), year:'', status:''};
+  const belongs = (r, layer) => layer==='capital' ? Boolean(r.capitalEvents?.length) : r.type===layer;
+  function listingStatus(events) {
+    const venues = new Map();
+    for (const e of [...events].sort((a,b)=>a.date.localeCompare(b.date))) {
+      if (e.exchange) venues.set(e.exchange,e.kind);
+    }
+    return ['listed','filed','delisted'].find(s=>[...venues.values()].includes(s)) || 'unknown';
+  }
+  function capitalMatch(r) {
+    if (capitalFilter.status && listingStatus(r.capitalEvents)!==capitalFilter.status) return false;
+    if (!capitalFilter.year && !capitalFilter.investors.size) return true;
+    return r.capitalEvents.some(e=>e.kind==='funding' &&
+      (!capitalFilter.year || e.date.startsWith(capitalFilter.year)) &&
+      (!capitalFilter.investors.size || e.investors.some(id=>capitalFilter.investors.has(id))));
+  }
+  function capitalTags(r) {
+    if (!r.capitalEvents) return '';
+    const funded=r.capitalEvents.filter(e=>e.kind==='funding');
+    const vc=funded.some(e=>e.investors.some(i=>investors[i].kind==='vc'));
+    const labels=funded.length ? [vc?t('VC 投资','VC-backed'):t('机构投资','Institutionally backed')] : [];
+    const status=listingStatus(r.capitalEvents);
+    if(status!=='unknown') labels.push(t(...statusNames[status]));
+    return labels.join(' · ');
+  }
+  function capitalPanel(r) {
+    if (!r.capitalEvents) return '';
+    const lines=r.capitalEvents.map(e=>{
+      const funding=e.kind==='funding';
+      const title=funding ? (e.round==='strategic'?t('战略投资','Strategic investment'):t(e.round+' 轮','Series '+e.round)) : t(...statusNames[e.kind])+' · '+t(...markets[e.exchange])+' · '+e.ticker;
+      const participants=funding ? '<p>'+e.investors.map(id=>esc(investorName(id))+' ('+t(...investorKinds[investors[id].kind])+')').join(' · ')+'</p><small>'+esc(e.amount || t('该来源未列精确金额','Exact amount not specified in this source'))+'</small>' : '';
+      return '<li><time>'+esc(e.date)+'</time> <strong>'+esc(title)+'</strong>'+participants+' '+ext(e.source,t('查看披露','Disclosure'))+'</li>';
+    });
+    return '<section class="capital-timeline"><h3>'+t('融资与上市','Funding & listings')+'</h3><p>'+t(...statusNames[listingStatus(r.capitalEvents)])+'</p><ol>'+lines.join('')+'</ol></section>';
+  }
+  function renderCapitalFilters(){
+    const box=$('capital-filters');
+    box.hidden=selectedLayer()!=='capital';
+    if(box.hidden) return;
+    $('investor-caption').textContent=t('投资机构','Investors')+' · '+(capitalFilter.investors.size || t('全部','All'));
+    $('investor-list').innerHTML=Object.keys(investors).map(id=>'<label><input type="checkbox" value="'+esc(id)+'" '+(capitalFilter.investors.has(id)?'checked':'')+'>'+esc(investorName(id))+'</label>').join('');
+    const years=[...new Set(records.flatMap(r=>(r.capitalEvents||[]).filter(e=>e.kind==='funding').map(e=>e.date.slice(0,4))))].sort().reverse();
+    const opt=(key,label)=>'<option value="'+esc(key)+'">'+esc(label)+'</option>';
+    $('capital-year').innerHTML=opt('',t('全部融资年份','All funding years'))+years.map(y=>opt(y,y)).join('');
+    $('capital-year').value=capitalFilter.year;
+    const statuses=new Set(records.filter(r=>r.capitalEvents).map(r=>listingStatus(r.capitalEvents)));
+    $('capital-status').innerHTML=opt('',t('全部上市状态','All listing statuses'))+[...statuses].map(s=>opt(s,t(...statusNames[s]))).join('');
+    $('capital-status').value=capitalFilter.status;
+  }
+  function resetCapitalFilters(){
+    capitalFilter.investors.clear();
+    capitalFilter.year=capitalFilter.status='';
+  }
+
+  const typeMatch = r => !state.types.size || state.types.has(r.type) || (state.types.has('capital') && belongs(r,'capital') && capitalMatch(r));
   const activeRows = () => {
     const terms=queryWords(state.query);
     return records.filter(r => typeMatch(r) && (!state.province || state.province===r.province)
@@ -71,7 +135,12 @@
     webGroups = [];
     if (webCity !== state.city) return;
     const totals = new Map();
-    for (const row of rows) if (row.city === webCity) totals.set(row.type, (totals.get(row.type) || 0) + 1);
+    for (const row of rows) {
+      if (row.city !== webCity) continue;
+      for (const key of [row.type, 'capital']) {
+        if (belongs(row,key) && (!state.types.size || state.types.has(key))) totals.set(key,(totals.get(key)||0)+1);
+      }
+    }
     if (!totals.has(webType)) webType = '';
     for (const [type, [label, color]] of Object.entries(layers)) {
       if (totals.has(type)) webGroups.push({type, label:t(label), color, symbol:icon(layers[type][2]), count:totals.get(type)});
@@ -85,7 +154,7 @@
     mobilePanel();
   }
   function webPanel() {
-    const rows = activeRows().filter(row => row.city === webCity && (!webType || row.type === webType));
+    const rows = activeRows().filter(row => row.city === webCity && (!webType || belongs(row,webType)));
     const title = webType ? layerName(webType) : t('全部图层','All layers');
     return '<div class="section-eyebrow">'+esc(title)+'</div><h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
   }
@@ -103,6 +172,7 @@
   const mark = (type,cls) => '<span class="'+cls+'" style="--tone:'+layers[type][1]+'">'+icon(layers[type][2])+'</span>';
   const chevron = '<i class="row-chevron">'+icon('next')+'</i>';
   function rowSubtitle(r) {
+    if (r.capitalEvents) return subtype(r.subtype)+' · '+capitalTags(r);
     if (r.type==='application') return subtype(r.subtype)+' · '+stageLabel(r.stage);
     return L.en ? subtype(r.subtype) : r.provider || r.subtype;
   }
@@ -126,6 +196,7 @@
     const regional=types.filter(r=>!state.province||r.province===state.province);
     setOptions('directory-province',types,'province',state.province,'全部省区');
     setOptions('filter-city',regional,'city',state.cityFilter,'全部城市');
+    renderCapitalFilters();
     const applications=selectedLayer()==='application';
     $('subtype-label').textContent=t(applications?'行业':'细分类');
     $('filter-subtype').setAttribute('aria-label',applications?t('筛选行业','Filter by sector'):t('筛选细分类'));
@@ -151,7 +222,7 @@
     const intro=isHangzhou && $('clear-filters').disabled ? '<p class="city-description">'+t('从深度求索、通义千问的大模型，到宇树科技的机器人，沿著杭州的条目探索软件与硬件的交会。','Explore Hangzhou through the language models of DeepSeek and Qwen and the robots built by Unitree.')+'</p>' : '';
     return '<div class="section-eyebrow"><i>'+icon('city')+'</i>'+t('城市档案','City profile')+(L.en?'':'<small>CITY PROFILE</small>')+'</div><div class="city-head"><div><h2>'+esc(city(name))+'</h2><span class="roman">'+esc(L.en?name:location.pinyin.toUpperCase())+'</span></div><span class="region"><i>'+icon('pin')+'</i>'+esc(province(location.province))+'</span></div>'+
     '<figure class="portrait '+(!isHangzhou?'geo-portrait':'')+'"'+style+'>'+img+'<figcaption class="photo-caption">'+caption+'</figcaption></figure>'+intro+
-    '<div class="stats"><div><strong>'+rows.length+'</strong><span>'+t('收录条目','Entries')+'</span></div><div><strong>'+new Set(rows.map(r=>r.type)).size+'</strong><span>'+t('主题图层','Layers')+'</span></div></div>'+
+    '<div class="stats"><div><strong>'+rows.length+'</strong><span>'+t('收录条目','Entries')+'</span></div><div><strong>'+Object.keys(layers).filter(k=>k!=='all' && (!state.types.size || state.types.has(k)) && rows.some(r=>belongs(r,k))).length+'</strong><span>'+t('主题图层','Layers')+'</span></div></div>'+
     '<div class="items-heading"><h3>'+t('城市条目','City entries')+'</h3></div>'+rows.slice(0,18).map(rowButton).join('')+(rows.length>18?'<button class="show-city" data-city-list="'+esc(name)+'">'+t('查看本城全部 '+rows.length+' 项','View all '+rows.length+' entries')+'</button>':'');
   }
   function recordPanel(r){
@@ -174,7 +245,7 @@
     const meta=fields.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('');
     return '<button class="panel-back" data-city="'+esc(r.city)+'"><i>'+icon('back')+'</i>'+esc(t('返回'+r.city+'城市档案','Back to '+city(r.city)))+'</button>'+mark(r.type,'detail-symbol')+
       '<h2 class="record-title">'+esc(recordName(r))+'</h2><div class="record-sub">'+layerName(r.type)+' · '+esc(subtype(r.subtype))+(L.en && r.enNameBasis==='filingIdentifier'?' · Filing identifier':'')+'</div><p class="detail-text">'+esc(entrySummary(r))+'</p>'+
-      '<dl class="record-meta">'+meta+'</dl><div class="source-card"><small>'+t('数据来源','Sources')+'</small>'+ext(r.url,L.en ? (r.sourceTitleEn || 'View original source') : r.sourceTitle)+
+      capitalPanel(r)+'<dl class="record-meta">'+meta+'</dl><div class="source-card"><small>'+t('数据来源','Sources')+'</small>'+ext(r.url,L.en ? (r.sourceTitleEn || 'View original source') : r.sourceTitle)+
         (r.evidenceUrl && r.evidenceUrl!==r.url ? ext(r.evidenceUrl,t(r.evidenceTitle||'近期公告','Dated update from the source')):'')+
         (r.tableUrl?ext(r.tableUrl,t('公告原表','Official table')):'')+(r.locationSource?ext(r.locationSource,t('单位所在地依据','Evidence for city location')):'')+
         (r.previousUrl?ext(r.previousUrl,t('先前备案来源','Original filing source')):'')+(r.previousSource?ext(r.previousSource.url,t(r.previousSource.title,'Earlier source')):'')+'</div>'+
@@ -247,11 +318,13 @@
     else state.types.add(layer);
     if(state.types.size===Object.keys(layers).length-1)state.types.clear();
     const applications=selectedLayer()==='application';
+    if(selectedLayer()!=='capital')resetCapitalFilters();
     if(!applications)state.stage='';
     if(wasApplications!==applications || (includedApplications && state.subtype && !records.some(r=>typeMatch(r) && r.subtype===state.subtype)))state.subtype='';
     applyFilters();
   }
   function clearFilters(){
+    resetCapitalFilters();
     state.types.clear();Object.assign(state,{query:'',province:'',cityFilter:'',subtype:'',stage:'',city:'杭州'});
     applyFilters();
   }
@@ -282,11 +355,12 @@
     const sources = [
       ['https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm',t('国家网信办各期名单','National filing annexes')],
       [c.nationalUrl,t('最新全国公告','Latest national notice')], ...c.local.map(n=>[n.url,L.en?n.nameEn:n.name])];
-    const countsList=Object.keys(layers).filter(k=>k!=='all').map(k=>layerName(k)+' '+records.filter(r=>r.type===k).length).join(L.en?', ':'、');
+    const countsList=Object.keys(layers).filter(k=>k!=='all').map(k=>layerName(k)+' '+records.filter(r=>belongs(r,k)).length).join(L.en?', ':'、');
     const stats=[ [records.length,t('条目','Entries')],[cityNames.length,t('城市与地区','Cities and regions')],[Object.keys(layers).length-1,t('图层','Layers')] ];
     const section=(title,body)=>'<section><h3>'+title+'</h3><p>'+body+'</p></section>';
     $('guide-body').innerHTML='<div class="guide-stats">'+stats.map(([v,label])=>'<span><strong>'+v+'</strong>'+label+'</span>').join('')+'</div>'+
       section(t('收录范围','Coverage'),countsList+'. '+t('企业、设施与研究机构选录有公开来源的代表案例。','Companies, facilities and research institutions are selected from public sources.'))+
+      section(t('融资与上市','Funding & listings'),t('按已收录企业的总部城市计数。同一家公司多轮融资、在多地上市，都只占一家公司。时间线记录已核实的披露和部分具名投资方；融资年份与投资机构筛选须匹配同一轮。上市状态待核实表示尚无足够的上市记录。','Counts use existing companies and their headquarters. Multiple rounds or listings count once. Timelines cover verified disclosures and selected named investors. Investor and year must match the same funding round. Unverified means that listing evidence is incomplete.'))+
       section(t('产业应用案例','Industry application cases'),t('案例按实施城市定位。每笔列出采用单位、具体用途，以及公开来源在发布当日记载的进度。「试点」表示正在限定范围验证，「已投入使用」表示已有实际作业纪录。供应方按来源具名资讯收录。单选产业应用图层可按行业和进度筛选。','Cases are mapped to the city where the AI is used. Each identifies the adopting organization, the task and the stage reported on the source publication date. Pilot means use in a limited trial. In operation means the source documents use in actual operations. Suppliers are named when identified by the source. Select the Industry applications layer on its own to filter by sector and stage.'))+
       section(t('备案与登记的资料日期','Filing and registration dates'),t('国家网信办于 '+c.nationalPublished+' 发布全国公告，统计至 '+c.nationalThrough+'，累计 '+c.services+' 款服务备案、'+c.apps+' 款应用或功能登记。图志选录可定位的条目，并另补上海、江苏地方公告。查核日期为 '+c.checkedAt+'。','The national notice published on '+c.nationalPublished+' covers filings through '+c.nationalThrough+': '+c.services+' filed services and '+c.apps+' registered apps or features nationwide. The map includes entries that can be located in a city, with additional local notices from Shanghai and Jiangsu. Sources checked on '+c.checkedAt+'.')+'<br>'+sources.map(([url,title])=>ext(url,title)).join(' · '))+
       section(t('地点与项目如何相连','How locations are assigned'),t('地图使用城市代表点。企业按总部或办公地、开源项目按发起团队、设施按营运地定位。跨城市算力集群使用条目所述的代表城市。','Markers use city reference points. Companies are mapped by their headquarters or local office, open projects by the founding team, and facilities by their operating location. Cross-city clusters use the representative city identified in their entries.'))+
@@ -298,6 +372,15 @@
   $('directory-province').addEventListener('change',()=>{state.province=$('directory-province').value;state.cityFilter='';applyFilters();});
   $('filter-city').addEventListener('change',()=>{state.cityFilter=$('filter-city').value;applyFilters({locate:true});});
   $('filter-subtype').addEventListener('change',()=>{state.subtype=$('filter-subtype').value;applyFilters();});
+  $('investor-list').addEventListener('change',e=>{
+    const input=e.target;
+    if(input.checked)capitalFilter.investors.add(input.value);else capitalFilter.investors.delete(input.value);
+    applyFilters();
+    [...$('investor-list').querySelectorAll('input')].find(el=>el.value===input.value)?.focus();
+  });
+  for(const field of ['year','status']) $('capital-'+field).addEventListener('change',e=>{
+    capitalFilter[field]=e.target.value;applyFilters();
+  });
   $('filter-stage').addEventListener('change',()=>{state.stage=$('filter-stage').value;applyFilters();});
   $('directory-search').addEventListener('input',()=>{state.query=$('directory-search').value;applyFilters();});
   $('clear-filters').addEventListener('click',clearFilters);

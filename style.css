@@ -50,3 +50,8 @@ html[lang="en"] .guide-stats { flex-wrap: wrap; }
 .city-star-web button:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid var(--star);outline-offset:2px}
 @keyframes star-appear{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:reduce){.city-star-web button{animation:none}}
+
+#capital-filters:not([hidden]){display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding:.4rem 2.15%;background:#162124;border-bottom:1px solid var(--line)}
+#capital-filters details{position:relative}#capital-filters summary,#capital-filters select{background:#19292c;color:#f3d395;border:1px solid #586565;border-radius:.35rem;padding:.4rem;cursor:pointer;font:inherit}
+#capital-filters label span{margin-right:.35rem}#investor-list{position:absolute;z-index:20;min-width:12rem;max-height:32vh;overflow:auto;background:#172529;border:1px solid #687675;padding:.5rem;border-radius:.35rem}#investor-list label{display:block;padding:.25rem}
+.capital-timeline ol{border-left:1px solid #937b50;padding-left:1.25rem;list-style:none}.capital-timeline li{margin:.8rem 0}.capital-timeline time,.capital-timeline a{color:#e8c064}.capital-timeline small{display:block}

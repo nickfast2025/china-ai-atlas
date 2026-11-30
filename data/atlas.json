@@ -101,7 +101,36 @@
       "url": "https://www.unitree.com/operate/company/",
       "id": 6,
       "nameEn": "Unitree Robotics",
-      "summaryEn": "Headquartered in Hangzhou, Unitree develops quadruped and humanoid robots, including perception systems, gait and motion control, and drive components."
+      "summaryEn": "Headquartered in Hangzhou, Unitree develops quadruped and humanoid robots, including perception systems, gait and motion control, and drive components.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2026-08-19",
+          "source": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml",
+          "exchange": "STAR",
+          "ticker": "688836"
+        },
+        {
+          "kind": "funding",
+          "date": "2022-04",
+          "source": "https://shunwei.com/news/2177",
+          "round": "B",
+          "investors": [
+            "matrix",
+            "shunwei",
+            "hexagon"
+          ]
+        },
+        {
+          "kind": "funding",
+          "date": "2021-07",
+          "source": "https://shunwei.com/news/1851",
+          "round": "A",
+          "investors": [
+            "shunwei"
+          ]
+        }
+      ]
     },
     {
       "name": "文远知行 WeRide",
@@ -117,7 +146,23 @@
       "summaryEn": "Headquartered in Guangzhou, WeRide applies autonomous driving to taxis, minibuses, freight vehicles and street sweepers. In November 2026, an AION i60 equipped with its WRD 3.0 driver-assistance system won the Nanchang round of the China Urban Intelligent Driving Competition.",
       "evidenceDate": "2026-11-22",
       "evidenceTitle": "文远知行 · WRD 3.0 南昌站赛事公告",
-      "evidenceUrl": "https://ir.weride.ai/news-releases/news-release-details/wrd-30-secures-ninth-championship-title-making-weride-china"
+      "evidenceUrl": "https://ir.weride.ai/news-releases/news-release-details/wrd-30-secures-ninth-championship-title-making-weride-china",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2025-11-06",
+          "source": "https://ir.weride.ai/news-releases/news-release-details/weride-lists-hong-kong-stock-exchange-becoming-worlds-first",
+          "exchange": "HKEX",
+          "ticker": "00800"
+        },
+        {
+          "kind": "listed",
+          "date": "2024-10-25",
+          "source": "https://ir.weride.ai/system/files-encrypted/nasdaq_kms/assets/2026/04/23/10-11-57/20-F.pdf",
+          "exchange": "NASDAQ",
+          "ticker": "WRD"
+        }
+      ]
     },
     {
       "name": "新松机器人",
@@ -253,7 +298,16 @@
       "url": "https://www.cambricon.com/index.php?a=lists&c=index&catid=7+nav1&m=content",
       "id": 17,
       "nameEn": "Cambricon",
-      "summaryEn": "Cambricon has an office in Beijing and designs AI processors for cloud, edge and client devices. Its Siyuan series and software support training or inference."
+      "summaryEn": "Cambricon has an office in Beijing and designs AI processors for cloud, edge and client devices. Its Siyuan series and software support training or inference.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2020-07-20",
+          "source": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=688256",
+          "exchange": "STAR",
+          "ticker": "688256"
+        }
+      ]
     },
     {
       "name": "燧原科技 Enflame",
@@ -266,7 +320,16 @@
       "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202606/002175_20260618_55YX.pdf",
       "id": 18,
       "nameEn": "Enflame",
-      "summaryEn": "Shanghai-based Enflame designs AI chips, accelerator cards and modules for data centers, with products for model training and inference."
+      "summaryEn": "Shanghai-based Enflame designs AI chips, accelerator cards and modules for data centers, with products for model training and inference.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2026-09-11",
+          "source": "https://www.sse.com.cn/aboutus/mediacenter/ceremony/flashback/details/index.shtml?companyId=688801",
+          "exchange": "STAR",
+          "ticker": "688801"
+        }
+      ]
     },
     {
       "name": "地平线 Horizon Robotics",
@@ -2287,7 +2350,31 @@
       "url": "https://www.pudutech.com/zh-CN/company",
       "id": 172,
       "nameEn": "Pudu Robotics",
-      "summaryEn": "Pudu develops autonomous indoor robots for food delivery, factory materials transport and cleaning commercial premises."
+      "summaryEn": "Pudu develops autonomous indoor robots for food delivery, factory materials transport and cleaning commercial premises.",
+      "capitalEvents": [
+        {
+          "kind": "funding",
+          "date": "2021-09",
+          "source": "https://www.pudutech.com/zh-CN/news/629",
+          "round": "C2",
+          "investors": [
+            "meituan",
+            "hsg"
+          ]
+        },
+        {
+          "kind": "funding",
+          "date": "2021-05",
+          "source": "https://www.pudutech.com/zh-CN/news/629",
+          "round": "C1",
+          "investors": [
+            "tencent",
+            "meituan",
+            "hsg"
+          ],
+          "amount": "CNY 500,000,000"
+        }
+      ]
     },
     {
       "name": "越疆科技 DOBOT",
@@ -2326,7 +2413,21 @@
       "url": "https://www.shanghai.gov.cn/nw15343/20250512/4d6ddf6e72d543569d11f733c6b04371.html",
       "id": 175,
       "nameEn": "Fourier",
-      "summaryEn": "Fourier expanded from rehabilitation equipment into humanoid robots. It participates in rehabilitation demonstrations in Shanghai that explore robot-assisted exercise for patients."
+      "summaryEn": "Fourier expanded from rehabilitation equipment into humanoid robots. It participates in rehabilitation demonstrations in Shanghai that explore robot-assisted exercise for patients.",
+      "capitalEvents": [
+        {
+          "kind": "funding",
+          "date": "2022-01",
+          "source": "https://www.prosperity7vc.com/fourier-intelligence-completes-rmb-400-million-series-d-financing%EF%BF%BC/",
+          "round": "D",
+          "investors": [
+            "vision",
+            "p7",
+            "vp"
+          ],
+          "amount": "CNY 400,000,000"
+        }
+      ]
     },
     {
       "name": "埃斯顿 ESTUN",
@@ -2404,7 +2505,16 @@
       "url": "https://www.orbbec.com.cn/",
       "id": 181,
       "nameEn": "Orbbec",
-      "summaryEn": "Orbbec develops depth cameras, 3D sensors and perception chips that help robots and other devices measure the shape and distance of objects."
+      "summaryEn": "Orbbec develops depth cameras, 3D sensors and perception chips that help robots and other devices measure the shape and distance of objects.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2022-07-07",
+          "source": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20220706_86080462.shtml",
+          "exchange": "STAR",
+          "ticker": "688322"
+        }
+      ]
     },
     {
       "name": "科沃斯 ECOVACS",
@@ -2521,7 +2631,36 @@
       "url": "https://www.manycoretech.com/",
       "id": 190,
       "nameEn": "Manycore Tech",
-      "summaryEn": "Manycore uses tools such as Kujiale to turn floor plans, furniture and materials into 3D scenes. It draws on these models and scene data to develop spatial intelligence."
+      "summaryEn": "Manycore uses tools such as Kujiale to turn floor plans, furniture and materials into 3D scenes. It draws on these models and scene data to develop spatial intelligence.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2026-04-17",
+          "source": "https://manycoretech.com/news-center",
+          "exchange": "HKEX",
+          "ticker": "00068"
+        },
+        {
+          "kind": "funding",
+          "date": "2019-10",
+          "source": "https://shunwei.com/news/677",
+          "round": "D+",
+          "investors": [
+            "hillhouse",
+            "shunwei",
+            "ggv"
+          ]
+        },
+        {
+          "kind": "funding",
+          "date": "2018-03",
+          "source": "https://shunwei.com/news/677",
+          "round": "D",
+          "investors": [
+            "shunwei"
+          ]
+        }
+      ]
     },
     {
       "name": "强脑科技 BrainCo",
@@ -2573,7 +2712,16 @@
       "url": "https://www.cloudwalk.com/uploads/20240520/22e798c3589b2fc80c981b2d7a937558.pdf",
       "id": 194,
       "nameEn": "CloudWalk Technology",
-      "summaryEn": "CloudWalk expanded from computer vision into platforms for human-machine collaboration. Its open platform supports tasks such as image and text recognition. The map marks its registered office in Guangzhou."
+      "summaryEn": "CloudWalk expanded from computer vision into platforms for human-machine collaboration. Its open platform supports tasks such as image and text recognition. The map marks its registered office in Guangzhou.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2022-05-27",
+          "source": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20220526_85529976.shtml",
+          "exchange": "STAR",
+          "ticker": "688327"
+        }
+      ]
     },
     {
       "name": "思必驰 AISpeech",
@@ -2599,7 +2747,16 @@
       "url": "https://arcsoft.com.cn/corporate/about.html",
       "id": 196,
       "nameEn": "ArcSoft",
-      "summaryEn": "ArcSoft supplies vision algorithms for phones, cars and other smart devices, including image enhancement and photographic processing. The map marks its listed Hangzhou office."
+      "summaryEn": "ArcSoft supplies vision algorithms for phones, cars and other smart devices, including image enhancement and photographic processing. The map marks its listed Hangzhou office.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2019-07-22",
+          "source": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-27/688088_20240827_33DM.pdf",
+          "exchange": "STAR",
+          "ticker": "688088"
+        }
+      ]
     },
     {
       "name": "云知声 Unisound",
@@ -2703,7 +2860,23 @@
       "url": "https://www.hesaitech.com/cn/about-us",
       "id": 204,
       "nameEn": "Hesai Technology",
-      "summaryEn": "Hesai designs lidar for assisted driving, autonomous vehicles and robots. Laser ranging produces 3D point clouds of the surroundings."
+      "summaryEn": "Hesai designs lidar for assisted driving, autonomous vehicles and robots. Laser ranging produces 3D point clouds of the surroundings.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2025-09-16",
+          "source": "https://investor.hesaitech.com/resources/investor-faqs",
+          "exchange": "HKEX",
+          "ticker": "02525"
+        },
+        {
+          "kind": "listed",
+          "date": "2023-02-09",
+          "source": "https://investor.hesaitech.com/resources/investor-faqs",
+          "exchange": "NASDAQ",
+          "ticker": "HSAI"
+        }
+      ]
     },
     {
       "name": "速腾聚创 RoboSense",
@@ -2823,7 +2996,26 @@
       "url": "https://www.metax-tech.com/about/about",
       "id": 213,
       "nameEn": "MetaX",
-      "summaryEn": "MetaX develops general-purpose GPUs and a supporting software stack for AI training, inference and high-performance computing in data centers."
+      "summaryEn": "MetaX develops general-purpose GPUs and a supporting software stack for AI training, inference and high-performance computing in data centers.",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "date": "2025-12-17",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036092.PDF",
+          "exchange": "STAR",
+          "ticker": "688802"
+        },
+        {
+          "kind": "funding",
+          "date": "2024",
+          "source": "https://www.shanghai.gov.cn/nw15343/20251223/51fa0a2f2bf2437b809f1fd705257ca4.html",
+          "round": "strategic",
+          "investors": [
+            "pudong"
+          ],
+          "amount": "CNY 500,000,000"
+        }
+      ]
     },
     {
       "name": "壁仞科技 Biren",
@@ -39343,5 +39535,67 @@
         "url": "https://mp.weixin.qq.com/s/HjbH9OLfESbLwdA-d3RACw"
       }
     ]
+  },
+  "capitalInvestors": {
+    "shunwei": {
+      "name": "顺为资本",
+      "nameEn": "Shunwei Capital",
+      "kind": "vc"
+    },
+    "matrix": {
+      "name": "经纬创投",
+      "nameEn": "Matrix Partners China",
+      "kind": "vc"
+    },
+    "hexagon": {
+      "name": "海克斯康",
+      "nameEn": "Hexagon",
+      "kind": "corporate"
+    },
+    "hillhouse": {
+      "name": "高瓴资本",
+      "nameEn": "Hillhouse",
+      "kind": "investment"
+    },
+    "ggv": {
+      "name": "纪源资本",
+      "nameEn": "GGV Capital",
+      "kind": "vc"
+    },
+    "vision": {
+      "name": "软银愿景基金",
+      "nameEn": "SoftBank Vision Fund",
+      "kind": "investment"
+    },
+    "p7": {
+      "name": "Prosperity7",
+      "nameEn": "Prosperity7 Ventures",
+      "kind": "corporate"
+    },
+    "vp": {
+      "name": "元璟资本",
+      "nameEn": "Vision Plus Capital",
+      "kind": "vc"
+    },
+    "meituan": {
+      "name": "美团",
+      "nameEn": "Meituan",
+      "kind": "corporate"
+    },
+    "tencent": {
+      "name": "腾讯",
+      "nameEn": "Tencent",
+      "kind": "corporate"
+    },
+    "hsg": {
+      "name": "红杉中国",
+      "nameEn": "HongShan (Sequoia China)",
+      "kind": "vc"
+    },
+    "pudong": {
+      "name": "浦东引领区发展基金",
+      "nameEn": "Pudong Pioneer Area Development Fund",
+      "kind": "public"
+    }
   }
 }

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const words = {
+    '融资与上市':'Funding & listings','融资年份':'Funding year','上市状态':'Listing status',
     '地图探索':'Map', '条目名录':'Directory', '编纂说明':'About the atlas', '图层':'Layers',
     '筛选':'Filters', '省区':'Province', '城市':'City', '细分类':'Category', '清除筛选':'Clear filters',
     '显示更多条目':'Show more entries', '城市收录条目':'Entries per city', '南海诸岛':'South China Sea islands',
