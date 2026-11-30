@@ -74,4 +74,8 @@ html[lang="en"] .guide-stats { flex-wrap: wrap; }
 .layer-path strong {color:var(--path-tone); font-size:1.2rem; font-weight:700}
 .layer-path button:hover,.layer-path button:focus-visible {color:#fff; text-decoration-color:currentColor}
 .layer-path :focus-visible {outline:2px solid var(--path-tone); outline-offset:3px}
+.city-star-web .web-family{width:36px;height:36px;border-width:2px;background:color-mix(in srgb,var(--star) 21%,#142225)}
+.city-star-web .web-leaf{width:30px;height:30px;border-radius:50%}
+.city-star-web .web-leaf svg{width:18px;height:18px}
+.city-star-web .web-leaf small{top:19px;left:17px}
 @media(max-width:780px){#filterbar .filters:has(.family){height:auto;min-height:41px;align-items:flex-start;padding-top:4px;padding-bottom:4px}#filterbar .filters:has(.family) .filter-label{margin-top:11px}#filterbar .filters #layers{flex-wrap:wrap;gap:4px}#layer-children:not([hidden]){padding:5px 12px 8px}}

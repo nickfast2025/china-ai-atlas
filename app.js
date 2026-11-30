@@ -145,24 +145,23 @@
     webGroups = [];
     if (webCity !== state.city) return;
     const local = rows.filter(row=>row.city===webCity);
-    if (webFamily && !local.some(row=>inFamily(row,webFamily))) webFamily='';
-    if (webFamily) {
-      for (const key of families[webFamily].children) {
+    for (const [familyKey, family] of Object.entries(families)) {
+      const children=[];
+      for (const key of family.children) {
         const count = local.filter(row=>visibleLayer(row,key)).length;
-        if (count) webGroups.push({type:key, label:layerName(key), color:layers[key][1], symbol:icon(layers[key][2]), count});
+        if (count) children.push({type:key, label:layerName(key), color:layers[key][1], symbol:icon(layers[key][2]), count});
       }
-    } else {
-      for (const [key, family] of Object.entries(families)) {
-        const count = local.filter(row=>inFamily(row,key)).length;
-        if (count) webGroups.push({type:key, label:t(...family.name), color:family.color, symbol:icon(family.glyph), count});
-      }
+      if (children.length) webGroups.push({type:familyKey, label:t(...family.name), color:family.color, symbol:icon(family.glyph), count:local.filter(row=>inFamily(row,familyKey)).length, children});
     }
-    if (!webGroups.some(group=>group.type===webType)) webType='';
+    const selected=webGroups.find(group=>group.type===webFamily);
+    if (!selected) webFamily='';
+    if (!selected?.children.some(child=>child.type===webType)) webType='';
   }
   function chooseStar(type) {
-    if (!webGroups.some(group => group.type === type)) return;
-    if (families[type]) {webFamily=type;webType='';}
-    else webType=type;
+    const group=webGroups.find(g=>g.type===type || g.children.some(child=>child.type===type));
+    if (!group) return;
+    webFamily=group.type;
+    webType=group.type===type?'':type;
     state.record = null;
     refreshMap();
     if (webType) mobilePanel();
@@ -178,7 +177,7 @@
     return back+path+'<h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
   }
 
-  window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
+  window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType || webFamily},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
   const norm = s => [...String(s).normalize('NFKC').toLowerCase()].map(c=>simplify[c]||c).join('').replace(/[\s·・.\-·]/g,'');
   const searchText = new Map(records.map(r => [r.id,norm([r.name,r.city,cities[r.city].pinyin,r.province,r.subtype,layers[r.type][0],r.summary,r.provider,r.originalName,r.filing,r.date,r.nameEn,r.summaryEn,L.cityEn(r.city),L.provinceNames[r.province],window.ATLAS.subtypesEn?.[r.subtype],r.changedAt,r.adopter,r.adopterEn,r.supplier,r.supplierEn,r.stage,stageNames[r.stage]].filter(Boolean).join(' '))]));
   const aliases = {'晶片':'芯片','数据中心':'数据中心','互联网':'互联网','人工智慧':'人工智能','开源模型':'开放权重','阿里云':'阿里巴巴','英伟达':'英伟达','算力中心':'算力基建','大学':'大学'};
@@ -314,6 +313,7 @@
     webCity=name;webFamily='';webType='';state.city=name;state.record=null;
     renderLayers();setView('map');
     if(locate)window.atlasMap?.reveal(name);
+    else window.atlasMap?.makeWebRoom(name);
   }
   function selectRecord(id,locate){
     const r=byId.get(id);
@@ -328,6 +328,7 @@
     state.record=null;state.limit=45;
     const tally=counts();
     if(!tally[state.city])state.city=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0]||null;
+    if(locate && state.cityFilter && state.city){webCity=state.city;webFamily='';webType='';}
     renderLayers();renderFacets();closeSearch();
     if(state.view==='directory')renderDirectory();
     else {
