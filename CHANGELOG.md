@@ -1,5 +1,7 @@
 # 版本纪录 · Version history
 
+- 2026-11-30 · [两级图层与城市星图 / Grouped layers and city maps](changes/2026-11-30-layer-groups.md)
+
 - 2026-11-30 · [融资与上市 / Funding & listings](changes/2026-11-30-capital.md)
 
 - 2026-11-29 · [简体中文界面与文档 / Simplified Chinese](changes/2026-11-29-simplified-chinese.md)

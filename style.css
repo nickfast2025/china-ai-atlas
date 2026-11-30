@@ -55,3 +55,8 @@ html[lang="en"] .guide-stats { flex-wrap: wrap; }
 #capital-filters details{position:relative}#capital-filters summary,#capital-filters select{background:#19292c;color:#f3d395;border:1px solid #586565;border-radius:.35rem;padding:.4rem;cursor:pointer;font:inherit}
 #capital-filters label span{margin-right:.35rem}#investor-list{position:absolute;z-index:20;min-width:12rem;max-height:32vh;overflow:auto;background:#172529;border:1px solid #687675;padding:.5rem;border-radius:.35rem}#investor-list label{display:block;padding:.25rem}
 .capital-timeline ol{border-left:1px solid #937b50;padding-left:1.25rem;list-style:none}.capital-timeline li{margin:.8rem 0}.capital-timeline time,.capital-timeline a{color:#e8c064}.capital-timeline small{display:block}
+.family[aria-expanded="true"]{border-color:#8d9e99;background:#2c393a;color:#f1eee4}
+.family b{font-size:.7rem;color:#f6c386}.family .caret{color:#a5b4af}.family[aria-expanded="true"] .caret{transform:rotate(180deg)}
+#layer-children:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;background:#172225;padding:5px 2.15% 8px;border-bottom:1px solid var(--line)}
+.web-back{display:inline-flex;align-items:center;gap:4px;color:#c2cfca;margin:0 0 12px;background:transparent;border:0;padding:4px 0}.web-back svg{width:15px;height:15px}
+@media(max-width:780px){#filterbar .filters:has(.family){height:auto;min-height:41px;align-items:flex-start;padding-top:4px;padding-bottom:4px}#filterbar .filters:has(.family) .filter-label{margin-top:11px}#filterbar .filters #layers{flex-wrap:wrap;gap:4px}#layer-children:not([hidden]){padding:5px 12px 8px}}

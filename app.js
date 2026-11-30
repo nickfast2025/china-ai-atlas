@@ -13,17 +13,25 @@
     all: ['全部图层', '#efb474', 'atlas'],
     company: ['AI 企业', '#f2b57a', 'spark'],
     capital: ['融资与上市', '#e8c064', 'trend'],
-    application: ['产业应用', '#80d2a5', 'industry'],
+    application: ['产业应用', '#edac9a', 'industry'],
     compute: ['算力基建', '#8dcabc', 'server'],
-    university: ['211 高校', '#aebee8', 'cap'],
+    university: ['211 高校', '#bab1e9', 'cap'],
     research: ['研究机构', '#c4a3d9', 'lab'],
-    tech: ['科技公司', '#81c0d4', 'building'],
-    chips: ['AI 芯片', '#d7cc8b', 'chip'],
+    tech: ['科技公司', '#e3a388', 'building'],
+    chips: ['AI 芯片', '#8dc9db', 'chip'],
     open: ['开源生态', '#a6cd90', 'code'],
-    data: ['数据与评测', '#91cbde', 'index'],
+    data: ['数据与评测', '#bccc92', 'index'],
     service: ['备案与登记', '#d5a7a2', 'book'],
-    education: ['AI 高教', '#9bc5ba', 'cap']
+    education: ['AI 高教', '#dba9c9', 'cap']
   };
+  const families = {
+    enterprise: {name:['企业与资本','Companies & capital'], color:'#edb573', glyph:'building', children:['company','tech','capital']},
+    academia: {name:['高校与科研','Education & research'], color:'#c6abe0', glyph:'cap', children:['university','education','research']},
+    infrastructure: {name:['算力与芯片','Computing & chips'], color:'#8ecad3', glyph:'server', children:['compute','chips']},
+    resources: {name:['开源与数据','Open source & data'], color:'#a9cb93', glyph:'code', children:['open','data']},
+    practice: {name:['应用与备案','Applications & filings'], color:'#e0aaa1', glyph:'industry', children:['application','service']}
+  };
+  let expandedFamily = '';
   const paths = {
     atlas:'<path d="m2 10 10-6 10 6-10 6z M2 14l10 6 10-6 M6 10l6-3.5 6 3.5-6 3.5z"/>',
     map:'<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2z M8 3v15 M16 6v15"/>',
@@ -130,33 +138,40 @@
     for(const row of activeRows()) totals[row.city]=(totals[row.city]||0)+1;
     return totals;
   };
-  let webCity = '', webType = '', webGroups = [];
+  let webCity = '', webFamily = '', webType = '', webGroups = [];
+  const visibleLayer = (row, key) => (!state.types.size || state.types.has(key)) && belongs(row,key);
+  const inFamily = (row, key) => families[key].children.some(child=>visibleLayer(row,child));
   function updateWeb(rows) {
     webGroups = [];
     if (webCity !== state.city) return;
-    const totals = new Map();
-    for (const row of rows) {
-      if (row.city !== webCity) continue;
-      for (const key of [row.type, 'capital']) {
-        if (belongs(row,key) && (!state.types.size || state.types.has(key))) totals.set(key,(totals.get(key)||0)+1);
+    const local = rows.filter(row=>row.city===webCity);
+    if (webFamily && !local.some(row=>inFamily(row,webFamily))) webFamily='';
+    if (webFamily) {
+      for (const key of families[webFamily].children) {
+        const count = local.filter(row=>visibleLayer(row,key)).length;
+        if (count) webGroups.push({type:key, label:layerName(key), color:layers[key][1], symbol:icon(layers[key][2]), count});
+      }
+    } else {
+      for (const [key, family] of Object.entries(families)) {
+        const count = local.filter(row=>inFamily(row,key)).length;
+        if (count) webGroups.push({type:key, label:t(...family.name), color:family.color, symbol:icon(family.glyph), count});
       }
     }
-    if (!totals.has(webType)) webType = '';
-    for (const [type, [label, color]] of Object.entries(layers)) {
-      if (totals.has(type)) webGroups.push({type, label:t(label), color, symbol:icon(layers[type][2]), count:totals.get(type)});
-    }
+    if (!webGroups.some(group=>group.type===webType)) webType='';
   }
   function chooseStar(type) {
     if (!webGroups.some(group => group.type === type)) return;
-    webType = type;
+    if (families[type]) {webFamily=type;webType='';}
+    else webType=type;
     state.record = null;
     refreshMap();
-    mobilePanel();
+    if (webType) mobilePanel();
   }
   function webPanel() {
-    const rows = activeRows().filter(row => row.city === webCity && (!webType || belongs(row,webType)));
-    const title = webType ? layerName(webType) : t('全部图层','All layers');
-    return '<div class="section-eyebrow">'+esc(title)+'</div><h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
+    const rows = activeRows().filter(row => row.city===webCity && (!webFamily || inFamily(row,webFamily)) && (!webType || visibleLayer(row,webType)));
+    const title = webFamily ? t(...families[webFamily].name)+(webType?' › '+layerName(webType):'') : t('全部图层','All layers');
+    const back = webFamily ? '<button class="web-back" data-city="'+esc(webCity)+'">'+icon('back')+t('返回城市全部条目','All city entries')+'</button>' : '';
+    return back+'<div class="section-eyebrow">'+esc(title)+'</div><h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
   }
 
   window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
@@ -178,10 +193,17 @@
   }
   const rowButton = r => '<button class="record-row" data-record="'+r.id+'">'+mark(r.type,'mark')+'<span class="txt"><strong>'+esc(recordName(r))+'</strong><small>'+esc(rowSubtitle(r))+'</small></span>'+chevron+'</button>';
   function renderLayers(){
-    $('layers').innerHTML=Object.entries(layers).map(([id,[title,color,glyph]])=>{
-      const active=id==='all'?!state.types.size:state.types.has(id);
-      return '<button data-layer="'+id+'" title="'+t(title)+t(' · 可复选',' · Select multiple')+'" class="filter'+(active?' active':'')+'" aria-pressed="'+active+'">'+(id==='all'?'<i>'+icon(glyph)+'</i>':'<span class="swatch" style="--tone:'+color+'"></span>')+t(title)+'</button>';
+    const layerButton = key => {
+      const active=key==='all'?!state.types.size:state.types.has(key);
+      return '<button data-layer="'+key+'" class="filter'+(active?' active':'')+'" aria-pressed="'+active+'"><i style="color:'+layers[key][1]+'">'+icon(layers[key][2])+'</i>'+layerName(key)+'</button>';
+    };
+    $('layers').innerHTML=layerButton('all')+Object.entries(families).map(([key,f])=>{
+      const selected=f.children.filter(child=>state.types.has(child)).length;
+      return '<button class="filter family" data-family="'+key+'" aria-expanded="'+(expandedFamily===key)+'" aria-controls="layer-children"><i style="color:'+f.color+'">'+icon(f.glyph)+'</i>'+t(...f.name)+(selected?' <b>'+selected+'</b>':'')+'<span class="caret" aria-hidden="true">⌄</span></button>';
     }).join('');
+    const children=$('layer-children');
+    children.hidden=!expandedFamily;
+    children.innerHTML=expandedFamily ? families[expandedFamily].children.map(layerButton).join('') : '';
   }
   function setOptions(id,rows,field,value,allLabel){
     const fields=new Set(rows.map(row=>row[field]));
@@ -285,7 +307,7 @@
   function selectCity(name,locate){
     if(!cities[name])return;
     if(!counts()[name])return;
-    webCity=name;webType='';state.city=name;state.record=null;
+    webCity=name;webFamily='';webType='';state.city=name;state.record=null;
     renderLayers();setView('map');
     if(locate)window.atlasMap?.reveal(name);
   }
@@ -313,7 +335,7 @@
   function selectLayer(layer){
     const wasApplications=selectedLayer()==='application';
     const includedApplications=state.types.has('application');
-    if(layer==='all')state.types.clear();
+    if(layer==='all'){state.types.clear();expandedFamily='';webFamily='';webType='';}
     else if(state.types.has(layer))state.types.delete(layer);
     else state.types.add(layer);
     if(state.types.size===Object.keys(layers).length-1)state.types.clear();
@@ -324,6 +346,7 @@
     applyFilters();
   }
   function clearFilters(){
+    expandedFamily='';webFamily='';webType='';
     resetCapitalFilters();
     state.types.clear();Object.assign(state,{query:'',province:'',cityFilter:'',subtype:'',stage:'',city:'杭州'});
     applyFilters();
@@ -394,6 +417,7 @@
     const d=button.dataset;
     if(d.view){setView(d.view);window.scrollTo(0,0);}
     else if(d.layer)selectLayer(d.layer);
+    else if(d.family){expandedFamily=expandedFamily===d.family?'':d.family;renderLayers();$('layers').querySelector('[data-family="'+d.family+'"]').focus({preventScroll:true});}
     else if(d.clear)clearFilters();
     else if(d.cityList){state.cityFilter=d.cityList;state.limit=45;renderFacets();setView('directory');window.scrollTo(0,0);}
     else if(d.findCity||d.findRecord!==undefined){
