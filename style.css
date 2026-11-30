@@ -59,4 +59,19 @@ html[lang="en"] .guide-stats { flex-wrap: wrap; }
 .family b{font-size:.7rem;color:#f6c386}.family .caret{color:#a5b4af}.family[aria-expanded="true"] .caret{transform:rotate(180deg)}
 #layer-children:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;background:#172225;padding:5px 2.15% 8px;border-bottom:1px solid var(--line)}
 .web-back{display:inline-flex;align-items:center;gap:4px;color:#c2cfca;margin:0 0 12px;background:transparent;border:0;padding:4px 0}.web-back svg{width:15px;height:15px}
+.layer-path {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .5rem;
+  padding:.3rem 0 .3rem .75rem; border-inline-start:3px solid var(--path-tone);
+  font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;
+  line-height:1.4;
+}
+.layer-path button {
+  padding:.15rem 0; border:0; background:transparent; color:#c4cfcc;
+  font:inherit; font-size:.96rem; font-weight:500; text-decoration:underline;
+  text-underline-offset:.24em; text-decoration-color:#778781;
+}
+.layer-path .path-divider {color:#99a9a4}
+.layer-path strong {color:var(--path-tone); font-size:1.2rem; font-weight:700}
+.layer-path button:hover,.layer-path button:focus-visible {color:#fff; text-decoration-color:currentColor}
+.layer-path :focus-visible {outline:2px solid var(--path-tone); outline-offset:3px}
 @media(max-width:780px){#filterbar .filters:has(.family){height:auto;min-height:41px;align-items:flex-start;padding-top:4px;padding-bottom:4px}#filterbar .filters:has(.family) .filter-label{margin-top:11px}#filterbar .filters #layers{flex-wrap:wrap;gap:4px}#layer-children:not([hidden]){padding:5px 12px 8px}}

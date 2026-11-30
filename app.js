@@ -169,9 +169,13 @@
   }
   function webPanel() {
     const rows = activeRows().filter(row => row.city===webCity && (!webFamily || inFamily(row,webFamily)) && (!webType || visibleLayer(row,webType)));
-    const title = webFamily ? t(...families[webFamily].name)+(webType?' › '+layerName(webType):'') : t('全部图层','All layers');
+    const family = families[webFamily];
+    const parent = family ? t(...family.name) : layerName('all');
+    const previous = webType ? '<button type="button" data-web-parent>'+esc(parent)+'</button><span aria-hidden="true" class="path-divider">›</span>' : '';
+    const current = webType ? layerName(webType) : parent;
+    const path = '<nav class="layer-path" aria-label="'+t('当前图层路径','Layer path')+'" style="--path-tone:'+(family?.color || layers.all[1])+'">'+previous+'<strong aria-current="location" tabindex="-1">'+esc(current)+'</strong></nav>';
     const back = webFamily ? '<button class="web-back" data-city="'+esc(webCity)+'">'+icon('back')+t('返回城市全部条目','All city entries')+'</button>' : '';
-    return back+'<div class="section-eyebrow">'+esc(title)+'</div><h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
+    return back+path+'<h2>'+esc(city(webCity))+'</h2><p>'+rows.length+t(' 项条目',' entries')+'</p>'+rows.map(rowButton).join('');
   }
 
   window.atlasUI = {get webGroups(){return webGroups},get webType(){return webType},chooseStar,get selectedCity(){return state.city},get layer(){return selectedLayer()},counts,pickCity:name=>selectCity(name,false)};
@@ -417,6 +421,11 @@
     const d=button.dataset;
     if(d.view){setView(d.view);window.scrollTo(0,0);}
     else if(d.layer)selectLayer(d.layer);
+    else if(button.hasAttribute('data-web-parent')){
+      webType='';
+      refreshMap();
+      if(event.detail===0) $('panel').querySelector('.layer-path strong')?.focus({preventScroll:true});
+    }
     else if(d.family){expandedFamily=expandedFamily===d.family?'':d.family;renderLayers();$('layers').querySelector('[data-family="'+d.family+'"]').focus({preventScroll:true});}
     else if(d.clear)clearFilters();
     else if(d.cityList){state.cityFilter=d.cityList;state.limit=45;renderFacets();setView('directory');window.scrollTo(0,0);}
