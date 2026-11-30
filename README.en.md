@@ -6,15 +6,15 @@
 
 Explore China's AI companies, computing facilities, research institutes, universities, models and datasets on an interactive offline map. Select a city to open its profile. Combine layers with province, city, category and keyword filters. For example, select computing infrastructure and research institutes, then choose Zhejiang and Hangzhou to see both in the same city. Each entry links to a source.
 
-## November 28, 2026 snapshot
+## November 30, 2026 snapshot
 
-The map contains **2,128 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
+The map contains **2,130 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
 
 | Layer | Entries | Layer | Entries |
 | --- | ---: | --- | ---: |
 | AI companies | 53 | AI chips | 17 |
-| Technology companies | 35 | Open source | 47 |
-| Computing infrastructure | 108 | Datasets and benchmarks | 18 |
+| Technology companies | 35 | Open source | 48 |
+| Computing infrastructure | 108 | Datasets and benchmarks | 19 |
 | Research institutes | 43 | Filings and registrations | 1,530 |
 | Former Project 211 universities | 115 | AI higher education | 144 |
 | Industry applications | 18 | | |

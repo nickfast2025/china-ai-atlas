@@ -1,5 +1,7 @@
 # 版本紀錄 · Version history
 
+- 2026-11-30 · [北京新增模型与数据集 / Beijing additions](changes/2026-11-30-model-and-dataset.md)
+
 每個 PR 都附一份位於 `changes/` 的變更紀錄。進入 `main` 的紀錄可追溯到已合併的版本；待審修改及其討論留在各自的 PR。
 
 Each PR includes a dated note in `changes/`. Notes on `main` describe merged versions. The corresponding PR preserves the review and discussion.
