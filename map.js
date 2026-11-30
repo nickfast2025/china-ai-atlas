@@ -10,11 +10,11 @@
   const widthKm = 4905, heightKm = 4200;
   const home = { x: 2450, y: 2090 };
   const camera = { ...home, zoom: 1 };
-  const major = ['北京', '上海', '杭州', '深圳', '成都', '武漢', '西安', '烏魯木齊', '哈爾濱', '昆明', '蘭州', '廣州', '南京', '拉薩'];
+  const major = ['北京', '上海', '杭州', '深圳', '成都', '武汉', '西安', '乌鲁木齐', '哈尔滨', '昆明', '兰州', '广州', '南京', '拉萨'];
   const regionAnchors = [
     ['新疆', 960, 1510], ['西藏', 960, 2620], ['青海', 1800, 2200],
-    ['內蒙古', 3370, 1150], ['黑龍江', 4230, 470], ['四川', 2250, 2670],
-    ['甘肅', 2040, 1680], ['雲南', 2160, 3460], ['廣西', 2940, 3500], ['臺灣', 4320, 3220]
+    ['内蒙古', 3370, 1150], ['黑龙江', 4230, 470], ['四川', 2250, 2670],
+    ['甘肃', 2040, 1680], ['云南', 2160, 3460], ['广西', 2940, 3500], ['台湾', 4320, 3220]
   ];
   const labelFont = '"Microsoft JhengHei","PingFang TC",sans-serif';
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -220,34 +220,69 @@
   web.className = 'city-star-web';
   canvas.parentElement.append(web);
   let webKey = '';
+  let webEdges = [];
+  function webRadius() {
+    return Math.max(40,Math.min(152,(width-64)/2,(height-100)/2));
+  }
+  function makeWebRoom(cityName) {
+    if (!width || !height) return;
+    const [x,y]=position(...ATLAS.cities[cityName].point);
+    const radius=webRadius();
+    const targetX=clamp(x,radius+29,width-radius-29);
+    const targetY=clamp(y,radius+30,height-radius-32);
+    if (targetX!==x || targetY!==y) pan(targetX-x,targetY-y);
+  }
+  function webNode(node, angle, radius, parent) {
+    const x=radius*Math.cos(angle), y=radius*Math.sin(angle);
+    const button=document.createElement('button');
+    button.type='button';
+    button.className=parent?'web-leaf':'web-family';
+    button.dataset.node=node.type;
+    button.style.left=x+'px'; button.style.top=y+'px';
+    button.style.setProperty('--star',node.color);
+    button.title=node.label+' · '+node.count;
+    button.setAttribute('aria-label',parent?parent.label+' › '+button.title:button.title);
+    button.innerHTML=node.symbol;
+    const count=document.createElement('small'); count.textContent=node.count; button.append(count);
+    button.onclick=()=>window.atlasUI.chooseStar(node.type);
+    web.append(button);
+    return {x,y};
+  }
   function drawWeb() {
     const groups = window.atlasUI.webGroups;
     const marker = markers.find(m => m.selected);
     web.hidden = !marker || !groups.length || marker.x < 0 || marker.y < 0 || marker.x > width || marker.y > height;
     if (web.hidden) return;
-    const radius = Math.min(88, (width-48)/2, (height-48)/2);
-    const cx = clamp(marker.x, radius+20, width-radius-20), cy = clamp(marker.y,radius+20,height-radius-20);
+    const radius = webRadius();
+    const cx = clamp(marker.x, radius+27, width-radius-27), cy = clamp(marker.y,radius+23,height-radius-23);
     web.style.left = cx+'px'; web.style.top = cy+'px';
-    const key = JSON.stringify([groups,window.atlasUI.webType,radius]);
+    const key = JSON.stringify([groups,radius]);
     if (key !== webKey) {
       webKey = key;
       web.replaceChildren();
+      webEdges=[];
+      const sector=2*Math.PI/groups.length;
       for (const [i,group] of groups.entries()) {
-        const angle = 2*Math.PI*i/groups.length-Math.PI/2;
-        const button = document.createElement('button');
-        button.type='button'; button.style.left=radius*Math.cos(angle)+'px'; button.style.top=radius*Math.sin(angle)+'px';
-        button.style.setProperty('--star',group.color);
-        button.title=group.label+' · '+group.count;
-        button.setAttribute('aria-label',button.title); button.setAttribute('aria-pressed',String(group.type===window.atlasUI.webType));
-        button.innerHTML=group.symbol; const count=document.createElement('small');count.textContent=group.count;button.append(count);
-        button.onclick=()=>window.atlasUI.chooseStar(group.type);
-        web.append(button);
+        const angle=i*sector-Math.PI/2;
+        const hub=webNode(group,angle,radius*.52,null);
+        webEdges.push({to:hub,color:group.color});
+        const spacing=Math.min(.44,sector/group.children.length);
+        for (const [j,child] of group.children.entries()) {
+          const branchAngle=angle+(j-(group.children.length-1)/2)*spacing;
+          const tip=webNode(child,branchAngle,radius,group);
+          webEdges.push({from:hub,to:tip,color:group.color});
+        }
       }
     }
-    context.save(); context.lineWidth=.85;context.strokeStyle='rgba(164,211,220,.32)';
-    const points=[...web.children].map(b=>[cx+parseFloat(b.style.left),cy+parseFloat(b.style.top)]);
-    for(const [x,y] of points){context.beginPath();context.moveTo(marker.x,marker.y);context.lineTo(x,y);context.stroke();}
-    if(points.length>2){context.beginPath();points.forEach(([x,y],i)=>i?context.lineTo(x,y):context.moveTo(x,y));context.closePath();context.stroke();}
+    for (const button of web.children) button.setAttribute('aria-pressed',String(button.dataset.node===window.atlasUI.webType));
+    context.save();
+    for (const {from,to,color} of webEdges) {
+      context.strokeStyle=color;
+      context.globalAlpha=from ? 0.58 : 0.48;
+      context.lineWidth=from ? 1.15 : 1.5;
+      context.beginPath(); context.moveTo(from?cx+from.x:marker.x,from?cy+from.y:marker.y);
+      context.lineTo(cx+to.x,cy+to.y); context.stroke();
+    }
     context.restore();
   }
 
@@ -265,7 +300,7 @@
     const occupied=chooseLabels(protectedBoxes());
     regionNames(occupied);drawMarkers();drawWeb();
     const km=[5,10,20,50,100,200,500,1000,2000].filter(v=>v*fit*camera.zoom<85).pop()||5;
-    scaleBar.textContent=window.atlasLocale.t('約 ','≈ ')+km+' km';
+    scaleBar.textContent=window.atlasLocale.t('约 ','≈ ')+km+' km';
     scaleBar.style.setProperty('--scale-width',(km*fit*camera.zoom)+'px');
     zoomOut.disabled=camera.zoom<=.85; zoomIn.disabled=camera.zoom>=8;
   }
@@ -301,7 +336,7 @@
     }
     const city=hit(p.x,p.y), prev=hoverName;
     if (city) {
-      hoverName=city.name;tip.textContent=window.atlasLocale.city(city.name)+' · '+city.count+window.atlasLocale.t(' 項條目',' entries');tip.hidden=false;
+      hoverName=city.name;tip.textContent=window.atlasLocale.city(city.name)+' · '+city.count+window.atlasLocale.t(' 项条目',' entries');tip.hidden=false;
       tip.style.left=clamp(p.x+13,4,width-tip.offsetWidth-4)+'px';
       tip.style.top=clamp(p.y+14,4,height-tip.offsetHeight-4)+'px';
     } else hideTip();
@@ -336,7 +371,7 @@
   });
   zoomIn.addEventListener('click',()=>zoomAt(1.5));zoomOut.addEventListener('click',()=>zoomAt(1/1.5));
   document.querySelector('#reset-map').addEventListener('click',reset);
-  window.atlasMap={draw,reset,reveal};
+  window.atlasMap={draw,reset,reveal,makeWebRoom};
   new ResizeObserver(draw).observe(frame);
   draw();
 })();

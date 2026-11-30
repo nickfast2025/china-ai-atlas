@@ -1,25 +1,25 @@
-name: 資料回報 / Atlas data update
-description: 回報變動或推薦新條目。Report a change or suggest an entry.
+name: 资料回报 / Atlas data update
+description: 回报变动或推荐新条目。Report a change or suggest an entry.
 body:
   - type: input
     id: entry
     attributes:
-      label: 條目名稱與城市 / Entry and city
-      placeholder: 機構或專案名稱、城市 / Organization or project, city, ID if known
+      label: 条目名称与城市 / Entry and city
+      placeholder: 机构或项目名称、城市 / Organization or project, city, ID if known
     validations:
       required: true
   - type: textarea
     id: change
     attributes:
-      label: 哪裡需要更新？ / What changed?
-      description: 一句話即可，可附日期或備案編號。One sentence is enough. Include dates or filing numbers if available.
+      label: 哪里需要更新？ / What changed?
+      description: 一句话即可，可附日期或备案编号。One sentence is enough. Include dates or filing numbers if available.
     validations:
       required: true
   - type: input
     id: evidence
     attributes:
-      label: 來源連結 / Source URL
-      description: 請貼公告、官網或失效網址。Link to an official source or project website. For a broken link, paste the old URL.
+      label: 来源链接 / Source URL
+      description: 请贴公告、官网或失效网址。Link to an official source or project website. For a broken link, paste the old URL.
       placeholder: https://
     validations:
       required: true
