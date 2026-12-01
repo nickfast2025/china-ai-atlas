@@ -10,7 +10,7 @@ Explore China's AI companies, computing facilities, research institutes, univers
 
 ## November 28, 2026 snapshot
 
-The map contains **2,128 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
+The map contains **2,130 entries across 130 cities and regions**. The size of a city marker reflects the entries that match the current filters.
 
 | Layer | Entries | Layer | Entries |
 | --- | ---: | --- | ---: |
