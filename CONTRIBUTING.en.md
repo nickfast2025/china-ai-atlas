@@ -1,12 +1,12 @@
 # Contribute a local update
 
-[繁體中文](CONTRIBUTING.md)
+[简体中文](CONTRIBUTING.md)
 
 If you know one city, university or open-source project, you can help keep its entry current. Reports and pull requests in English, Traditional Chinese or Simplified Chinese are welcome.
 
 ## Report a change
 
-Open an entry in the atlas and select **Suggest a correction** (回報這筆資料). The form includes its name, city and ID. Describe the change in one sentence and link to an official announcement or the project website. To suggest a missing entry, [open a data report](https://github.com/nickfast2025/china-ai-atlas/issues/new?template=atlas-update.yml). A broken link can also be reported using the old URL.
+Open an entry in the atlas and select **Suggest a correction** (回报这笔资料). The form includes its name, city and ID. Describe the change in one sentence and link to an official announcement or the project website. To suggest a missing entry, [open a data report](https://github.com/nickfast2025/china-ai-atlas/issues/new?template=atlas-update.yml). A broken link can also be reported using the old URL.
 
 ## Send a pull request
 

@@ -1,62 +1,68 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131e21">
-  <title>中國 AI 圖志 · 地理探索</title>
-  <meta name="description" content="在地圖上探索中國 AI 企業、算力基建、211 高校、研究機構、科技公司、AI 晶片與開源生態。">
+  <title>中国 AI 图志 · 地理探索</title>
+  <meta name="description" content="在地图上探索中国 AI 企业、算力基建、211 高校、研究机构、科技公司、AI 芯片与开源生态。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23152023'/%3E%3Cg fill='none' stroke='%23f2b77a' stroke-width='2'%3E%3Cpath d='m5 17 15-9 15 9-15 9z M5 23l15 9 15-9'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="emblem" data-icon="atlas"></span><div><h1>中國 <b>AI</b> 圖志</h1><small>CHINA AI ATLAS</small></div></div>
-    <nav class="navigation" aria-label="主導覽">
-      <button class="nav-item current" data-view="map"><i data-icon="map"></i>地圖探索</button>
-      <button class="nav-item" data-view="directory"><i data-icon="index"></i>條目名錄</button>
-      <button class="nav-item" data-view="guide"><i data-icon="book"></i>編纂說明</button>
+    <div class="brand"><span class="emblem" data-icon="atlas"></span><div><h1>中国 <b>AI</b> 图志</h1><small>CHINA AI ATLAS</small></div></div>
+    <nav class="navigation" aria-label="主导览">
+      <button class="nav-item current" data-view="map"><i data-icon="map"></i>地图探索</button>
+      <button class="nav-item" data-view="directory"><i data-icon="index"></i>条目名录</button>
+      <button class="nav-item" data-view="guide"><i data-icon="book"></i>编纂说明</button>
     </nav>
     <button type="button" id="language-switch" lang="en" aria-label="Switch to English">English</button>
     <div class="global-search">
-      <i data-icon="search"></i><input type="search" id="search" autocomplete="off" placeholder="搜尋城市、機構或模型" aria-label="搜尋城市、機構或模型" aria-controls="search-results" aria-expanded="false"><kbd>/</kbd>
+      <i data-icon="search"></i><input type="search" id="search" autocomplete="off" placeholder="搜索城市、机构或模型" aria-label="搜索城市、机构或模型" aria-controls="search-results" aria-expanded="false"><kbd>/</kbd>
       <div id="search-results" class="search-results" hidden></div>
     </div>
   </header>
-  <section id="filterbar" aria-label="地圖與名錄篩選">
-    <div class="filters"><span class="filter-label"><i data-icon="atlas"></i>圖層</span><div id="layers" aria-label="可複選主題圖層"></div></div>
+  <section id="filterbar" aria-label="地图与名录筛选">
+    <div class="filters"><span class="filter-label"><i data-icon="atlas"></i>图层</span><div id="layers" aria-label="可复选主题图层"></div></div>
+    <div id="layer-children" hidden></div>
     <div class="facet-bar">
-      <span class="facet-heading"><i data-icon="sliders"></i>篩選</span>
-      <label class="facet"><span>省區</span><select id="directory-province" aria-label="篩選省級地區"></select></label>
-      <label class="facet"><span>城市</span><select id="filter-city" aria-label="篩選城市"></select></label>
-      <label class="facet subtype"><span id="subtype-label">細分類</span><select id="filter-subtype" aria-label="篩選細分類"></select></label>
-      <label class="facet" id="stage-facet" hidden><span>進度</span><select id="filter-stage" aria-label="篩選應用進度">
-        <option value="">全部進度</option><option value="pilot">試點</option><option value="operational">已投入使用</option>
+      <span class="facet-heading"><i data-icon="sliders"></i>筛选</span>
+      <label class="facet"><span>省区</span><select id="directory-province" aria-label="筛选省级地区"></select></label>
+      <label class="facet"><span>城市</span><select id="filter-city" aria-label="筛选城市"></select></label>
+      <label class="facet subtype"><span id="subtype-label">细分类</span><select id="filter-subtype" aria-label="筛选细分类"></select></label>
+      <label class="facet" id="stage-facet" hidden><span>进度</span><select id="filter-stage" aria-label="筛选应用进度">
+        <option value="">全部进度</option><option value="pilot">试点</option><option value="operational">已投入使用</option>
       </select></label>
-      <label class="facet keyword"><i data-icon="search"></i><input type="search" id="directory-search" placeholder="名稱、單位或關鍵字" aria-label="篩選名稱、單位或關鍵字"></label>
-      <button id="clear-filters" type="button" disabled>清除篩選</button>
+      <label class="facet keyword"><i data-icon="search"></i><input type="search" id="directory-search" placeholder="名称、单位或关键字" aria-label="筛选名称、单位或关键字"></label>
+      <button id="clear-filters" type="button" disabled>清除筛选</button>
+    </div>
+    <div id="capital-filters" hidden>
+      <details><summary id="investor-caption">投资机构</summary><div id="investor-list"></div></details>
+      <label><span>融资年份</span><select id="capital-year"></select></label>
+      <label><span>上市状态</span><select id="capital-status"></select></label>
     </div>
   </section>
   <main id="map-view">
-    <section id="map-frame" aria-label="中國 AI 生態互動地圖">
-      <canvas id="map" tabindex="0" aria-label="互動地圖，方向鍵平移，加減鍵縮放，Home 回到全圖。各城市均可透過搜尋或條目名錄開啟。"></canvas>
-      <div class="map-heading"><div class="eyebrow"><span></span>GEOSPATIAL ATLAS</div><h2 id="map-title">AI 生態地圖</h2><p id="map-summary"></p></div>
+    <section id="map-frame" aria-label="中国 AI 生态互动地图">
+      <canvas id="map" tabindex="0" aria-label="互动地图，方向键平移，加减键缩放，Home 回到全图。各城市均可透过搜索或条目名录开启。"></canvas>
+      <div class="map-heading"><div class="eyebrow"><span></span>GEOSPATIAL ATLAS</div><h2 id="map-title">AI 生态地图</h2><p id="map-summary"></p></div>
       <div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 24 33"><path d="M12 1 21 30 12 23Z" fill="#b5c6bf"/><path d="M12 1 3 30 12 23Z" fill="#526964"/></svg></div>
-      <div class="map-legend"><span class="legend-title">城市收錄條目</span><span><b class="node n1"></b>1–4</span><span><b class="node n2"></b>5–9</span><span><b class="node n3"></b>10+</span></div>
-      <div class="inset"><img src="inset.webp" alt="南海諸島位置附圖"><span>南海諸島</span></div>
-      <div class="map-tools"><button id="reset-map" aria-label="回到全國視圖" title="回到全國視圖"><i data-icon="target"></i></button><span></span><button id="zoom-in" aria-label="放大地圖" title="放大"><i data-icon="plus"></i></button><button id="zoom-out" aria-label="縮小地圖" title="縮小"><i data-icon="minus"></i></button></div>
+      <div class="map-legend"><span class="legend-title">城市收录条目</span><span><b class="node n1"></b>1–4</span><span><b class="node n2"></b>5–9</span><span><b class="node n3"></b>10+</span></div>
+      <div class="inset"><img src="inset.webp" alt="南海诸岛位置附图"><span>南海诸岛</span></div>
+      <div class="map-tools"><button id="reset-map" aria-label="回到全国视图" title="回到全国视图"><i data-icon="target"></i></button><span></span><button id="zoom-in" aria-label="放大地图" title="放大"><i data-icon="plus"></i></button><button id="zoom-out" aria-label="缩小地图" title="缩小"><i data-icon="minus"></i></button></div>
       <div id="map-tip" role="tooltip" hidden></div>
     </section>
-    <aside id="panel" aria-label="城市與條目檔案"></aside>
+    <aside id="panel" aria-label="城市与条目档案"></aside>
   </main>
   <main id="directory-view" class="page-view" hidden>
-    <div class="page-inner"><div class="eyebrow"><span></span>ATLAS DIRECTORY</div><h2>條目名錄</h2>
+    <div class="page-inner"><div class="eyebrow"><span></span>ATLAS DIRECTORY</div><h2>条目名录</h2>
       <div class="directory-controls"><span id="directory-total" aria-live="polite"></span></div>
-      <div id="directory-list"></div><button id="more-records" class="more" hidden>顯示更多條目</button>
+      <div id="directory-list"></div><button id="more-records" class="more" hidden>显示更多条目</button>
     </div>
   </main>
-  <main id="guide-view" class="page-view" hidden><div class="page-inner guide"><div class="eyebrow"><span></span>EDITORIAL NOTES</div><h2>編纂說明</h2><div id="guide-body"></div></div></main>
-  <footer><span class="foot-brand"><i data-icon="atlas"></i>中國 AI 圖志</span><span id="footer-mode">城市級定位</span><span class="foot-spacer"></span><span class="scale" id="scale"></span><span class="datum">ALBERS 等積投影</span><button data-view="guide">資料與底圖</button></footer>
+  <main id="guide-view" class="page-view" hidden><div class="page-inner guide"><div class="eyebrow"><span></span>EDITORIAL NOTES</div><h2>编纂说明</h2><div id="guide-body"></div></div></main>
+  <footer><span class="foot-brand"><i data-icon="atlas"></i>中国 AI 图志</span><span id="footer-mode">城市级定位</span><span class="foot-spacer"></span><span class="scale" id="scale"></span><span class="datum">ALBERS 等积投影</span><button data-view="guide">资料与底图</button></footer>
   <script src="data.js"></script><script src="locale.js"></script><script src="app.js"></script><script src="map.js"></script>
 </body>
 </html>
