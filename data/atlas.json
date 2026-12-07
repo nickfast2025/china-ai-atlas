@@ -36933,6 +36933,40 @@
       "sourceTitle": "开发团队官方模型卡",
       "sourceTitleEn": "Official model card",
       "checkedAt": "2026-11-30"
+    },
+    {
+      "id": 2130,
+      "name": "精密仪器仪表行业工业AI视觉检测高质量数据集建设项目",
+      "nameEn": "Industrial AI visual inspection dataset pilot for precision instruments",
+      "city": "苏州",
+      "province": "江苏",
+      "type": "data",
+      "subtype": "高质量数据集建设试点",
+      "provider": "苏州天准科技股份有限公司",
+      "summary": "苏州天准科技股份有限公司牵头，与南京大学、中国电子技术标准化研究院华东分院共同参与。按牵头单位所在地定位。公告披露的是建设试点入选情况。",
+      "summaryEn": "Suzhou TZTEK leads the pilot with Nanjing University and the East China branch of the China Electronics Standardization Institute. Mapped to the lead organization in Suzhou. The announcement reports pilot selection.",
+      "url": "https://www.suzhou.gov.cn/szsrmzf/qxkx/202612/214a44d352d4499d92780e07b98dc42b.shtml",
+      "sourceTitle": "苏州市人民政府网站",
+      "sourceTitleEn": "Suzhou Municipal Government",
+      "evidenceDate": "2026-12-01",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "id": 2131,
+      "name": "危化品仓储高质量数据集建设项目",
+      "nameEn": "Hazardous chemicals warehousing dataset pilot",
+      "city": "苏州",
+      "province": "江苏",
+      "type": "data",
+      "subtype": "高质量数据集建设试点",
+      "provider": "苏州一际智能科技有限公司",
+      "summary": "苏州一际智能科技有限公司牵头，与广西钦州广源物资供应有限责任公司、南京大学共同参与。按牵头单位所在地定位。公告披露的是建设试点入选情况。",
+      "summaryEn": "Suzhou Yiji Intelligent Technology leads the pilot with Guangxi Qinzhou Guangyuan Materials Supply and Nanjing University. Mapped to the lead organization in Suzhou. The announcement reports pilot selection.",
+      "url": "https://www.suzhou.gov.cn/szsrmzf/qxkx/202612/214a44d352d4499d92780e07b98dc42b.shtml",
+      "sourceTitle": "苏州市人民政府网站",
+      "sourceTitleEn": "Suzhou Municipal Government",
+      "evidenceDate": "2026-12-01",
+      "checkedAt": "2026-12-04"
     }
   ],
   "cities": {
@@ -39548,7 +39582,8 @@
     "能源": "Energy",
     "农业": "Agriculture",
     "芯片设计数据集": "Chip-design datasets",
-    "開放權重語言模型": "Open-weight language models"
+    "開放權重語言模型": "Open-weight language models",
+    "高质量数据集建设试点": "High-quality dataset construction pilots"
   },
   "registryCoverage": {
     "checkedAt": "2026-11-28",
