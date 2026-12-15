@@ -6,15 +6,20 @@
       "province": "浙江",
       "type": "company",
       "subtype": "基础模型",
-      "summary": "杭州深度求索研发大语言模型，透过对话助手与 API 提供服务。其 R1 推理模型也发布了可下载的权重。2026 年 11 月，DeepSeek 开放其应用程式的搜寻、档案与语音能力，开发者亦可独立呼叫文字辨识、语音转写及语音合成介面。",
+      "summary": "杭州深度求索开发大语言模型，提供对话助手和 API，并发布了 R1 推理模型权重。2026 年 11 月，团队开放了搜索、文件处理、文字识别和语音等接口。12 月 14 日，网页版、应用和 API 同步更新至 DeepSeek-V4.1-Flash-1214。开发者可通过 deepseek-flash 调用该版本。",
       "sourceTitle": "深度求索官方网站",
       "url": "https://www.deepseek.com/",
       "id": 0,
       "nameEn": "DeepSeek",
-      "summaryEn": "Hangzhou-based DeepSeek develops large language models, operates a chat assistant and API, and publishes downloadable weights for its R1 reasoning model. In November 2026, it exposed the app’s search, file and voice features via API, including standalone OCR, speech recognition and text-to-speech interfaces.",
-      "evidenceDate": "2026-11-13",
-      "evidenceTitle": "DeepSeek · 应用程式 API 发布",
-      "evidenceUrl": "https://api-docs.deepseek.com/news/news261113/"
+      "summaryEn": "Hangzhou-based DeepSeek develops large language models, operates a chat assistant and API, and has released weights for its R1 reasoning model. In November 2026 it introduced APIs for search, file processing, OCR and voice services. On December 14, it rolled out DeepSeek-V4.1-Flash-1214 on the web, in the app and through the deepseek-flash API alias.",
+      "evidenceDate": "2026-12-14",
+      "evidenceTitle": "深度求索 · DeepSeek-V4.1-Flash-1214 发布说明",
+      "evidenceUrl": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+      "eventDate": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "evidenceTitleEn": "DeepSeek · DeepSeek-V4.1-Flash-1214 release notes",
+      "sourceTitleEn": "DeepSeek official website",
+      "locationSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html"
     },
     {
       "name": "科大讯飞",
@@ -4145,12 +4150,20 @@
       "province": "海南",
       "type": "compute",
       "subtype": "海底数据中心",
-      "summary": "位于海南陵水，将商用海底数据中心延伸到智能计算，展示沿海地区的算力设施形态。",
+      "summary": "2025 年 2 月 18 日，一座长 18 米、直径 3.6 米的智算舱在海南陵水清水湾海域下水，接入原有海底数据中心。舱内可容纳超过 400 台高性能服务器，通过岸站连接用户。中心利用海水散热，规划用途包括大模型训练和推理。",
       "sourceTitle": "中国政府网 · 海南海底智算集群",
       "url": "https://english.www.gov.cn/news/202502/19/content_WS67b5a14dc6d0868f4e8efcaa.html",
       "id": 298,
       "nameEn": "Hainan Lingshui Underwater Data Center",
-      "summaryEn": "The Lingshui facility in Hainan extends a commercial underwater data center to AI computing and demonstrates an alternative way to deploy coastal computing infrastructure."
+      "summaryEn": "On February 18, 2025, an 18-meter-long computing pod measuring 3.6 meters in diameter was deployed in Qingshui Bay, Lingshui, Hainan, and connected to the existing underwater data center. It can house more than 400 high-performance servers and connects to users through a shore station. The center uses seawater for cooling. Planned uses include AI model training and inference.",
+      "eventDate": "2025-02-18",
+      "checkedAt": "2026-12-15",
+      "sourceTitleEn": "Chinese government · Underwater computing cluster in Hainan",
+      "evidenceTitle": "海南日报 · 陵水智算舱容量与散热方式",
+      "evidenceTitleEn": "Hainan Daily · Lingshui computing pod capacity and cooling",
+      "evidenceUrl": "https://news.hndaily.cn/html/2025-02/19/content_58465_18272119.htm",
+      "evidenceDate": "2025-02-19",
+      "enNameBasis": "editorialTranslation"
     },
     {
       "name": "国网云端算力中心",
@@ -43238,6 +43251,31 @@
       "sourceTitle": "开发团队官方模型卡",
       "sourceTitleEn": "Official model card",
       "checkedAt": "2026-11-30"
+    },
+    {
+      "name": "天枢灵渠大模型",
+      "originalName": "天枢灵渠大模型",
+      "provider": "天津万峰环保科技有限公司",
+      "filing": "Tianjin-TianShuLingQuDaMoXing-202610090011",
+      "nameEn": "TianShuLingQuDaMoXing",
+      "enNameBasis": "filingIdentifier",
+      "city": "天津",
+      "province": "天津",
+      "type": "service",
+      "subtype": "已备案服务",
+      "published": "2026-12-09",
+      "coverageThrough": "2026-12-08",
+      "checkedAt": "2026-12-15",
+      "summary": "天津市委网信办公告显示，天津万峰环保科技有限公司的「天枢灵渠大模型」于 2026-12-08 备案。备案编号为 Tianjin-TianShuLingQuDaMoXing-202610090011。",
+      "summaryEn": "The Tianjin cyberspace authority lists this service filing under 天津万峰环保科技有限公司 on December 8, 2026. Its filing identifier is Tianjin-TianShuLingQuDaMoXing-202610090011.",
+      "sourceTitle": "天津市委网信办 · 生成式人工智能服务备案公告（2026-12-09）",
+      "sourceTitleEn": "Tianjin cyberspace authority · Generative AI service filing (December 9, 2026)",
+      "url": "https://www.tjcac.gov.cn/wxdt/tjs/202612/t20261209_7683852.html",
+      "tableUrl": "https://www.tjcac.gov.cn/wxdt/tjs/202612/W020261209361978019746.png",
+      "date": "2026-12-08",
+      "locationBasis": "天津市为直辖市，天津市委网信办在属地公告中列明备案单位。",
+      "locationBasisEn": "The local filing notice identifies the provider in the municipality of Tianjin.",
+      "id": 2387
     }
   ],
   "cities": {
@@ -45896,7 +45934,7 @@
     "開放權重語言模型": "Open-weight language models"
   },
   "registryCoverage": {
-    "checkedAt": "2026-12-13",
+    "checkedAt": "2026-12-15",
     "nationalThrough": "2026-10-31",
     "nationalPublished": "2026-11-20",
     "nationalUrl": "https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm",
@@ -46003,6 +46041,11 @@
         "name": "山东 12 月 8 日备案与登记公告（网信淄博转载）",
         "nameEn": "Shandong notice of December 8 via the Zibo cyberspace office",
         "url": "https://finance.sina.com.cn/roll/2026-12-08/doc-inkcmkmn6053530.shtml"
+      },
+      {
+        "name": "天津 12 月 9 日备案公告（截至 12 月 8 日）",
+        "nameEn": "Tianjin filing notice of December 9, covering December 8",
+        "url": "https://www.tjcac.gov.cn/wxdt/tjs/202612/t20261209_7683852.html"
       }
     ]
   },
