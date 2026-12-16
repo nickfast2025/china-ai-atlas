@@ -43620,6 +43620,69 @@
       "supplier": "蚂蚁集团（共同研发）",
       "supplierEn": "Ant Group (co-developer)",
       "supplierSource": "https://gzw.nanjing.gov.cn/gzdt/202503/t20250307_5090908.html"
+    },
+    {
+      "id": 2400,
+      "name": "海光信息技术股份有限公司",
+      "nameEn": "Hygon Information Technology Co., Ltd.",
+      "enNameBasis": "officialBrand",
+      "city": "天津",
+      "province": "天津",
+      "type": "chips",
+      "subtype": "资料中心 AI 加速器",
+      "summary": "海光信息于 2026 年 12 月 15 日发布深算四号（DCU-4G）。这款加速芯片采用多芯粒架构，面向大模型训练和高吞吐推理，公告披露处于客户送样和生态适配阶段。公司注册地为天津，主要办公地址在北京。",
+      "summaryEn": "Hygon disclosed its DCU-4G accelerator on December 15, 2026. The chiplet-based design targets large-model training and high-throughput inference. Hygon reported that customer sampling and ecosystem integration were under way. The company is registered in Tianjin and has its principal office in Beijing.",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80505315&gather=1&id=12760441",
+      "sourceTitle": "海光信息 · 新产品自愿披露公告（2026-051）",
+      "sourceTitleEn": "Hygon · Voluntary product announcement (2026-051)",
+      "locationSource": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225472510.PDF#page=7",
+      "locationBasis": "以上市公司报告所列天津注册地址定位。",
+      "locationBasisEn": "Mapped to the Tianjin address disclosed in the company report.",
+      "eventDate": "2026-12-15",
+      "evidenceDate": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "capitalEvents": [
+        {
+          "kind": "listed",
+          "exchange": "STAR",
+          "ticker": "688041",
+          "date": "2022-08-12",
+          "published": "2022-08-11",
+          "checkedAt": "2026-12-16",
+          "source": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20220811_86447590.shtml"
+        }
+      ]
+    },
+    {
+      "id": 2401,
+      "name": "深圳曦华科技股份有限公司",
+      "nameEn": "Shenzhen CVA Innovation Co., Ltd.",
+      "enNameBasis": "officialBrand",
+      "city": "深圳",
+      "province": "广东",
+      "type": "chips",
+      "subtype": "边缘 AI 处理器",
+      "summary": "在深圳设计端侧 AI 与智能显示芯片。2026 年 6 月 5 日公开港交所上市申请版本，12 月 14 日公开聆讯后资料集，上市交易日待公布。",
+      "summaryEn": "The Shenzhen company designs edge AI and display chips. Its HKEX application proof was published on June 5, 2026, followed by the post-hearing information pack on December 14. A first trading date remains pending.",
+      "url": "https://www1.hkexnews.hk/app/sehk/2026/108616/documents/sehk26121401687_c.pdf",
+      "sourceTitle": "港交所披露易 · 曦华科技聆讯后资料集",
+      "sourceTitleEn": "HKEXnews · CVA Innovation post-hearing information pack",
+      "locationSource": "https://www1.hkexnews.hk/app/sehk/2026/108616/documents/sehk26121401687_c.pdf",
+      "locationBasis": "聆讯后资料集列深圳南山为注册办事处及中国总部。",
+      "locationBasisEn": "The disclosure identifies Shenzhen’s Nanshan district as the registered office and China headquarters.",
+      "evidenceDate": "2026-12-14",
+      "checkedAt": "2026-12-16",
+      "capitalEvents": [
+        {
+          "kind": "filed",
+          "exchange": "HKEX",
+          "ticker": "—",
+          "date": "2026-06-05",
+          "published": "2026-06-05",
+          "checkedAt": "2026-12-16",
+          "source": "https://www1.hkexnews.hk/app/sehk/2026/108616/a133726/sehk26060502680_c.pdf"
+        }
+      ]
     }
   ],
   "cities": {
