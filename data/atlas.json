@@ -43683,6 +43683,31 @@
           "source": "https://www1.hkexnews.hk/app/sehk/2026/108616/a133726/sehk26060502680_c.pdf"
         }
       ]
+    },
+    {
+      "name": "元眸剧本大模型",
+      "originalName": "元眸剧本大模型",
+      "provider": "天津元数昇科技有限公司",
+      "filing": "Tianjin-YuanMouJuBenDaMoXing-202611090012",
+      "nameEn": "YuanMouJuBenDaMoXing",
+      "enNameBasis": "filingIdentifier",
+      "city": "天津",
+      "province": "天津",
+      "type": "service",
+      "subtype": "已备案服务",
+      "published": "2026-12-17",
+      "coverageThrough": "2026-12-15",
+      "checkedAt": "2026-12-18",
+      "summary": "天津市委网信办公告显示，天津元数昇科技有限公司的「元眸剧本大模型」于 2026-12-15 备案。备案编号为 Tianjin-YuanMouJuBenDaMoXing-202611090012。",
+      "summaryEn": "The Tianjin cyberspace authority lists this service under 天津元数昇科技有限公司 with a filing date of December 15, 2026. Its filing identifier is Tianjin-YuanMouJuBenDaMoXing-202611090012.",
+      "sourceTitle": "天津市委网信办 · 生成式人工智能服务备案公告（2026-12-17）",
+      "sourceTitleEn": "Tianjin cyberspace authority · Generative AI service filing (December 17, 2026)",
+      "url": "https://www.tjcac.gov.cn/wxdt/tjs/202612/t20261218_7690530.html",
+      "tableUrl": "https://www.tjcac.gov.cn/wxdt/tjs/202612/W020261218329147476380.png",
+      "date": "2026-12-15",
+      "locationBasis": "天津市为直辖市，天津市委网信办在属地公告中列明备案单位。",
+      "locationBasisEn": "The local filing notice identifies the provider in the municipality of Tianjin.",
+      "id": 2402
     }
   ],
   "cities": {
