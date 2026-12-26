@@ -43663,16 +43663,16 @@
       "province": "广东",
       "type": "chips",
       "subtype": "边缘 AI 处理器",
-      "summary": "在深圳设计端侧 AI 与智能显示芯片。2026 年 6 月 5 日公开港交所上市申请版本，12 月 14 日公开聆讯后资料集，上市交易日待公布。",
-      "summaryEn": "The Shenzhen company designs edge AI and display chips. Its HKEX application proof was published on June 5, 2026, followed by the post-hearing information pack on December 14. A first trading date remains pending.",
+      "summary": "在深圳设计端侧 AI 与智能显示芯片。2026 年 6 月 5 日公开港交所上市申请版本，12 月 14 日公开聆讯后资料集。12 月 21 日招股章程列股份代号 6155，预计 12 月 30 日开始买卖。截至 12 月 26 日尚未确认挂牌交易。",
+      "summaryEn": "The Shenzhen company designs edge AI and display chips. Its HKEX application proof appeared on June 5, 2026, followed by a post-hearing information pack on December 14. The December 21 prospectus gives stock code 6155 and December 30 as the expected trading start. Trading had not been confirmed as of December 26.",
       "url": "https://www1.hkexnews.hk/app/sehk/2026/108616/documents/sehk26121401687_c.pdf",
       "sourceTitle": "港交所披露易 · 曦华科技聆讯后资料集",
       "sourceTitleEn": "HKEXnews · CVA Innovation post-hearing information pack",
       "locationSource": "https://www1.hkexnews.hk/app/sehk/2026/108616/documents/sehk26121401687_c.pdf",
       "locationBasis": "聆讯后资料集列深圳南山为注册办事处及中国总部。",
       "locationBasisEn": "The disclosure identifies Shenzhen’s Nanshan district as the registered office and China headquarters.",
-      "evidenceDate": "2026-12-14",
-      "checkedAt": "2026-12-16",
+      "evidenceDate": "2026-12-21",
+      "checkedAt": "2026-12-26",
       "capitalEvents": [
         {
           "kind": "filed",
@@ -43683,7 +43683,11 @@
           "checkedAt": "2026-12-16",
           "source": "https://www1.hkexnews.hk/app/sehk/2026/108616/a133726/sehk26060502680_c.pdf"
         }
-      ]
+      ],
+      "eventDate": "2026-12-21",
+      "evidenceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100012_c.pdf",
+      "evidenceTitle": "港交所披露易 · 曦华科技招股章程及预期时间表",
+      "evidenceTitleEn": "HKEXnews · CVA Innovation prospectus and expected timetable"
     },
     {
       "name": "元眸剧本大模型",
