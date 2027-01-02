@@ -18,7 +18,7 @@ DEEPSEEK = "https://api-docs.deepseek.com/updates/"
 GITHUB = "https://api.github.com/repos/"
 PROJECT = "nickfast2025/china-ai-atlas"
 # These IDs refer to the original projects in data/atlas.json. Requests never use URLs from PRs.
-RELEASES = {24: "QwenLM/Qwen3.8", 25: "PaddlePaddle/Paddle", 384: "PaddlePaddle/PaddleOCR",
+RELEASES = {24: "QwenLM/Qwen4", 25: "PaddlePaddle/Paddle", 384: "PaddlePaddle/PaddleOCR",
             397: "opendatalab/MinerU", 413: "Tencent/ncnn"}
 MAX_PAGES = 3
 READ_LIMIT = 4 * 1024 * 1024
